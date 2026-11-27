@@ -1,111 +1,121 @@
 /* =========================================================
-   CONFIG.JS — Cấu hình Font, Hiệu ứng, Icon Mạng XH & Mẫu mặc định
+   CONFIG.JS — Fonts, Effects, Badges, Social Platforms & Templates
    ========================================================= */
 
 window.BioStudio = window.BioStudio || {};
 
 (function (ns) {
+  ns.BRAND_SVG = '<svg viewBox="0 0 24 24"><path d="M4 6h14l2 3-3 2h-4l-1.5 5H8l1.2-5H5L3 9l1-3zm11.5 1.8a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
+
   ns.FONTS = [
-    { id: "'Silkscreen', monospace", label: "Silkscreen (Pixel chuẩn mẫu)" },
-    { id: "'Press Start 2P', monospace", label: "Press Start 2P (Retro Game)" },
-    { id: "'VT323', monospace", label: "VT323 (Terminal Cổ điển)" },
-    { id: "'Pixelify Sans', sans-serif", label: "Pixelify Sans (Pixel hiện đại)" },
-    { id: "'JetBrains Mono', monospace", label: "JetBrains Mono (Code / Tech)" },
-    { id: "'Space Grotesk', sans-serif", label: "Space Grotesk (Tối giản)" },
-    { id: "'Outfit', sans-serif", label: "Outfit (Tròn hiện đại)" },
-    { id: "'Syne', sans-serif", label: "Syne (Nghệ thuật đậm)" },
-    { id: "'Orbitron', sans-serif", label: "Orbitron (Sci-Fi / Cyber)" },
-    { id: "'Rajdhani', sans-serif", label: "Rajdhani (Esports)" },
-    { id: "'Playfair Display', serif", label: "Playfair Display (Sang trọng)" },
-    { id: "'Cinzel', serif", label: "Cinzel (Cổ điển)" }
+    { id: "'Silkscreen', monospace", label: "Silkscreen (Pixel)" },
+    { id: "'Press Start 2P', monospace", label: "Press Start 2P (Retro)" },
+    { id: "'VT323', monospace", label: "VT323 (Terminal)" },
+    { id: "'Pixelify Sans', sans-serif", label: "Pixelify Sans" },
+    { id: "'JetBrains Mono', monospace", label: "JetBrains Mono" },
+    { id: "'Space Grotesk', sans-serif", label: "Space Grotesk" },
+    { id: "'Outfit', sans-serif", label: "Outfit" },
+    { id: "'Syne', sans-serif", label: "Syne" },
+    { id: "'Orbitron', sans-serif", label: "Orbitron (Cyber)" },
+    { id: "'Rajdhani', sans-serif", label: "Rajdhani" },
+    { id: "'Playfair Display', serif", label: "Playfair Display" },
+    { id: "'Cinzel', serif", label: "Cinzel" }
   ];
 
   ns.BG_EFFECTS = [
-    { id: "rain", label: "Mưa rơi đêm (Chuẩn hình mẫu)" },
-    { id: "snow", label: "Tuyết rơi nhẹ" },
-    { id: "particles", label: "Hạt sáng lơ lửng (Bokeh)" },
-    { id: "starfield", label: "Bầu trời sao & Sao băng" },
-    { id: "matrix", label: "Mưa mã số Matrix" },
-    { id: "sakura", label: "Cánh hoa anh đào rơi" },
-    { id: "none", label: "Tắt hiệu ứng nền" }
+    { id: "rain", label: "Rain (Night Drizzle)" },
+    { id: "snow", label: "Snowfall" },
+    { id: "particles", label: "Floating Bokeh Particles" },
+    { id: "starfield", label: "Starfield & Shooting Stars" },
+    { id: "matrix", label: "Matrix Code Rain" },
+    { id: "sakura", label: "Sakura Petals" },
+    { id: "none", label: "None" }
   ];
 
   ns.AVATAR_EFFECTS = [
-    { id: "electric-blue", label: "Tia điện xanh uốn lượn (Chuẩn mẫu)" },
-    { id: "electric-purple", label: "Tia sét tím Cyberpunk" },
-    { id: "neon-pulse", label: "Hào quang Neon nhịp thở" },
-    { id: "rgb-spin", label: "Vòng xoay RGB 7 màu" },
-    { id: "fire-ring", label: "Vòng lửa rực cháy" },
-    { id: "glitch-frame", label: "Nhiễu sóng Glitch" },
-    { id: "angel-halo", label: "Hào quang trắng tinh khiết" },
-    { id: "none", label: "Không hiệu ứng" }
+    { id: "electric-blue", label: "Electric Blue Lightning" },
+    { id: "electric-purple", label: "Cyberpunk Purple Lightning" },
+    { id: "neon-pulse", label: "Neon Pulse Ring" },
+    { id: "rgb-spin", label: "RGB Spinning Gradient" },
+    { id: "fire-ring", label: "Blazing Fire Ring" },
+    { id: "glitch-frame", label: "Glitch Distortion" },
+    { id: "angel-halo", label: "Pure White Halo" },
+    { id: "none", label: "None" }
   ];
 
   ns.NAME_EFFECTS = [
-    { id: "glow", label: "Phát sáng mềm (Soft Glow)" },
-    { id: "glitch", label: "Giật Glitch RGB" },
-    { id: "rainbow", label: "Chuyển sắc cầu vồng" },
-    { id: "neon-flicker", label: "Đèn Neon nhấp nháy" },
-    { id: "float", label: "Lơ lửng nhẹ nhàng" },
-    { id: "none", label: "Mặc định sắc nét" }
+    { id: "glow", label: "Soft Neon Glow" },
+    { id: "glitch", label: "RGB Glitch" },
+    { id: "rainbow", label: "Rainbow Flow" },
+    { id: "neon-flicker", label: "Neon Flicker" },
+    { id: "float", label: "Gentle Float" },
+    { id: "none", label: "Crisp Default" }
   ];
 
   ns.CARD_EFFECTS = [
-    { id: "tilt-3d", label: "Nghiêng 3D theo chuột" },
-    { id: "glass-shimmer", label: "Ánh sáng quét mặt kính" },
-    { id: "pulse-border", label: "Viền phát sáng nhịp thở" },
-    { id: "none", label: "Thẻ kính tĩnh chuẩn mẫu" }
+    { id: "tilt-3d", label: "3D Mouse Tilt" },
+    { id: "glass-shimmer", label: "Glass Light Sweep" },
+    { id: "pulse-border", label: "Breathing Glow Border" },
+    { id: "none", label: "Static Glass Card" }
   ];
 
+  ns.ALL_BADGES = [
+    { id: "staff", icon: "⚔️", name: "Staff", desc: "Be a part of the staff team." },
+    { id: "helper", icon: "🛡️", name: "Helper", desc: "Be active and help users in the community." },
+    { id: "premium", icon: "💎", name: "Premium", desc: "Unlocked full studio customization suite." },
+    { id: "verified", icon: "✅", name: "Verified", desc: "Verified creator & profile owner." },
+    { id: "donor", icon: "💚", name: "Donor", desc: "Supporter of the platform." },
+    { id: "gifter", icon: "🎁", name: "Gifter", desc: "Gift a studio package to another user." },
+    { id: "imagehost", icon: "🖼️", name: "Image Host", desc: "Unlocked fast media & asset hosting." },
+    { id: "domain", icon: "🌐", name: "Domain Legend", desc: "Connected a custom domain on Vercel." },
+    { id: "og", icon: "👑", name: "OG", desc: "Early supporter & founding member." },
+    { id: "booster", icon: "🚀", name: "Server Booster", desc: "Boosted the official Discord server." },
+    { id: "hone", icon: "🍯", name: "Hone.gg", desc: "Earned by redeeming community reward." },
+    { id: "bughunter", icon: "🐞", name: "Bug Hunter", desc: "Reported a bug to the dev team." },
+    { id: "blackweek26", icon: "🖤", name: "Black Week 2026", desc: "Exclusive badge from Black Week 2026." },
+    { id: "summer26", icon: "☀️", name: "Summer 2026", desc: "Exclusive badge from the 2026 summer sale." },
+    { id: "easter26", icon: "🐰", name: "Easter 2026", desc: "Exclusive badge from the 2026 easter sale." },
+    { id: "xmas25", icon: "❄️", name: "Christmas 2025", desc: "Exclusive badge from the 2025 winter sale." },
+    { id: "easter25", icon: "🥚", name: "Easter 2025", desc: "Exclusive badge from the 2025 easter sale." },
+    { id: "xmas24", icon: "🎄", name: "Christmas 2024", desc: "Exclusive badge from the 2024 winter sale." },
+    { id: "million", icon: "💠", name: "The Million", desc: "Celebration badge for 1M users." },
+    { id: "winner", icon: "🏆", name: "Winner", desc: "Won a community event." },
+    { id: "second", icon: "🥈", name: "Second Place", desc: "Second place in a community event." },
+    { id: "third", icon: "🥉", name: "Third Place", desc: "Third place in a community event." }
+  ];
+
+  // 36 Social Platforms matching Links grid screenshot
   ns.SOCIAL_PLATFORMS = {
-    discord: {
-      name: "Discord",
-      svg: '<svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
-    },
-    roblox: {
-      name: "Roblox",
-      svg: '<svg viewBox="0 0 24 24"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 14.354l-4.265-1.16 1.16-4.265 4.265 1.16-1.16 4.265z"/></svg>'
-    },
-    tiktok: {
-      name: "TikTok",
-      svg: '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
-    },
-    facebook: {
-      name: "Facebook",
-      svg: '<svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>'
-    },
-    youtube: {
-      name: "YouTube",
-      svg: '<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
-    },
-    instagram: {
-      name: "Instagram",
-      svg: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'
-    },
-    spotify: {
-      name: "Spotify",
-      svg: '<svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>'
-    },
-    github: {
-      name: "GitHub",
-      svg: '<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
-    },
-    telegram: {
-      name: "Telegram",
-      svg: '<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
-    },
-    x: {
-      name: "X (Twitter)",
-      svg: '<svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>'
-    },
-    website: {
-      name: "Website / Link",
-      svg: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>'
-    }
+    snapchat: { name: "Snapchat", color: "#FFFC00", placeholder: "https://snapchat.com/add/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 2c2.8 0 5 2.1 5 5.1 0 .8-.1 1.6-.2 2.1.4.2.9.2 1.3.1.5-.1 1 .2 1.1.7.1.5-.2 1-.8 1.2-.6.2-1.1.5-1.2.9-.1.5.3 1.2 1.3 2 1.1.9 2.3 1.4 2.5 2 .2.5-.2 1-.9 1.2-.8.2-1.5.4-1.8.9-.2.4-.2 1-.5 1.3-.4.4-1.1.3-2 .2-.9-.1-2-.2-3.8-.2s-2.9.1-3.8.2c-.9.1-1.6.2-2-.2-.3-.3-.3-.9-.5-1.3-.3-.5-1-.7-1.8-.9-.7-.2-1.1-.7-.9-1.2.2-.6 1.4-1.1 2.5-2 1-.8 1.4-1.5 1.3-2-.1-.4-.6-.7-1.2-.9-.6-.2-.9-.7-.8-1.2.1-.5.6-.8 1.1-.7.4.1.9.1 1.3-.1-.1-.5-.2-1.3-.2-2.1C7 4.1 9.2 2 12 2z"/></svg>' },
+    youtube: { name: "YouTube", color: "#FF0000", placeholder: "https://youtube.com/@handle", svg: '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>' },
+    discord: { name: "Discord", color: "#5865F2", placeholder: "https://discord.com/users/id", svg: '<svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18.3 18.3 0 0 0-5.5 0L8.7 3a19.7 19.7 0 0 0-4.9 1.4C.5 9-.3 13.6.1 18.1a20 20 0 0 0 6 3l1.2-2c-.7-.3-1.3-.6-1.9-.9l.5-.3a14.2 14.2 0 0 0 12.1 0l.5.3c-.6.3-1.2.6-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4s2.2 1.1 2.2 2.4c0 1.3-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4s2.2 1.1 2.2 2.4c0 1.3-1 2.4-2.2 2.4z"/></svg>' },
+    spotify: { name: "Spotify", color: "#1DB954", placeholder: "https://open.spotify.com/user/...", svg: '<svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3c-.2.4-.7.5-1 .2-2.8-1.7-6.4-2.1-10.6-1.1-.4.1-.8-.2-.9-.5-.1-.4.2-.8.5-.9 4.6-1 8.5-.6 11.6 1.3.5.2.6.7.4 1zm1.4-3.3c-.3.4-.8.6-1.3.3-3.2-2-8.2-2.6-11.9-1.4-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 4.3-1.3 9.8-.7 13.5 1.6.3.2.5.8.2 1.2zm.1-3.4C15.2 8.4 8.8 8.2 5.2 9.3c-.6.2-1.2-.2-1.4-.7-.2-.6.2-1.2.7-1.4 4.3-1.3 11.3-1 15.7 1.6.5.3.7 1 .4 1.6-.3.4-1 .6-1.6.2z"/></svg>' },
+    instagram: { name: "Instagram", color: "#E4405F", placeholder: "https://instagram.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>' },
+    x: { name: "X (Twitter)", color: "#FFFFFF", placeholder: "https://x.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4z"/></svg>' },
+    tiktok: { name: "TikTok", color: "#FFFFFF", placeholder: "https://tiktok.com/@username", svg: '<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.3V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.5 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1.1-.1z"/></svg>' },
+    telegram: { name: "Telegram", color: "#26A5E4", placeholder: "https://t.me/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5 7.2-1.4 8.6c-.2.9-.5 1.2-.8 1.2-.7.1-1.2-.5-1.9-.9l-2.7-1.8c-1.2-.8-.4-1.2.3-1.9l3.3-3.2c0-.1 0-.2-.1-.2s-.2 0-.3 0l-5 3.3c-.5.3-.9.5-1.3.5-.4 0-1.3-.2-1.9-.4-.8-.2-1.3-.4-1.3-.8 0-.2.3-.4.9-.7 3.5-1.5 5.8-2.5 7-3 3.3-1.4 4-1.6 4.5-1.6.5 0 .7.4.5 1.9z"/></svg>' },
+    soundcloud: { name: "SoundCloud", color: "#FF5500", placeholder: "https://soundcloud.com/artist", svg: '<svg viewBox="0 0 24 24"><path d="M11.5 8.2c.6-.2 1.3-.3 2-.3 2.8 0 5.1 2.1 5.4 4.8 1.7.3 3.1 1.8 3.1 3.6 0 2-1.6 3.7-3.7 3.7H11.5V8.2zM8 10.5h1.5V20H8v-9.5zm-3 2h1.5V20H5v-7.5zm-3 2h1.5V20H2v-5.5z"/></svg>' },
+    paypal: { name: "PayPal", color: "#0079C1", placeholder: "https://paypal.me/username", svg: '<svg viewBox="0 0 24 24"><path d="M7.1 21H3.6l2.5-16h6.4c3 0 4.9 1.5 4.5 4.3-.4 3-2.6 4.7-5.8 4.7H8.6L7.1 21zm11.2-11.2c-.3 2.5-2.1 4.2-5 4.2h-2l-1 6.2H7.7l.2-1.2h2.4l1.1-6.8h2.2c2.5 0 4.3-1.4 4.7-3.8.1.5.1 1 0 1.4z"/></svg>' },
+    github: { name: "GitHub", color: "#FFFFFF", placeholder: "https://github.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>' },
+    roblox: { name: "Roblox", color: "#E2E8F0", placeholder: "https://www.roblox.com/users/...", svg: '<svg viewBox="0 0 24 24"><path d="M5.2 0 .2 18.9 18.8 24 23.8 5.1 5.2 0zm8.7 14.4-4.3-1.2 1.2-4.3 4.3 1.2-1.2 4.3z"/></svg>' },
+    cashapp: { name: "Cash App", color: "#00D632", placeholder: "https://cash.app/$cashtag", svg: '<svg viewBox="0 0 24 24"><path d="M13.5 6.5c1.2.3 2.1.9 2.7 1.7l1.8-1.8A7.3 7.3 0 0 0 14 4.3V2h-2.5v2.2c-2.5.4-4.2 2-4.2 4.2 0 2.4 1.8 3.5 4.4 4.2 1.9.5 2.6 1.1 2.6 2.1 0 1.1-1.1 1.8-2.6 1.8-1.5 0-2.7-.7-3.4-1.8l-1.9 1.8c1 1.3 2.4 2.1 4.2 2.4V21H13v-2.1c2.7-.4 4.5-2.1 4.5-4.5 0-2.5-1.7-3.6-4.5-4.3-1.8-.5-2.5-1-2.5-1.9 0-.9.9-1.7 3-1.7z"/></svg>' },
+    twitch: { name: "Twitch", color: "#9146FF", placeholder: "https://twitch.tv/username", svg: '<svg viewBox="0 0 24 24"><path d="M4.3 2 2 6v14h5v2h3l2-2h4l6-6V2H4.3zm15.7 11-3 3h-5l-2.5 2.5V16H6V4h14v9zm-4-6h-2v5h2V7zm-5 0H9v5h2V7z"/></svg>' },
+    reddit: { name: "Reddit", color: "#FF4500", placeholder: "https://reddit.com/u/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5.8 11.4c.1.3.1.6.1.9 0 2.7-3.1 4.9-6.9 4.9s-6.9-2.2-6.9-4.9c0-.3 0-.6.1-.9a1.7 1.7 0 0 1-.8-1.4 1.7 1.7 0 0 1 2.9-1.2 8.4 8.4 0 0 1 4.5-1.4l.9-4 2.8.6a1.2 1.2 0 1 1-.3 1.1l-1.9-.4-.6 2.8a8.4 8.4 0 0 1 4.4 1.4 1.7 1.7 0 0 1 2.9 1.2c0 .6-.3 1.1-.8 1.3z"/></svg>' },
+    steam: { name: "Steam", color: "#66C0F4", placeholder: "https://steamcommunity.com/id/...", svg: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.9 8.5l5.3 2.2a2.8 2.8 0 0 1 1.6-.5l2.4-3.5a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.4 2.4a2.8 2.8 0 0 1-5.5.7L2.4 14A10 10 0 1 0 12 2z"/></svg>' },
+    kick: { name: "Kick", color: "#53FC18", placeholder: "https://kick.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M4 3h5v6l5-6h6l-6.5 7.5L20 21h-6l-5-6.5V21H4V3z"/></svg>' },
+    pinterest: { name: "Pinterest", color: "#E60023", placeholder: "https://pinterest.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2z"/></svg>' },
+    facebook: { name: "Facebook", color: "#1877F2", placeholder: "https://facebook.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>' },
+    threads: { name: "Threads", color: "#FFFFFF", placeholder: "https://threads.net/@username", svg: '<svg viewBox="0 0 24 24"><path d="M12.2 2C6.8 2 3 5.7 3 11.8c0 6.2 3.8 10.2 9.3 10.2 3.7 0 6.4-1.6 7.9-4.3l-1.9-1.1c-1.1 2-3.2 3.2-6 3.2-4.2 0-7-3-7-8 0-4.9 2.8-7.6 6.9-7.6 4.1 0 6.7 2.6 6.7 6.8 0 2.6-1.1 4.1-2.6 4.1-1 0-1.7-.7-1.7-1.9V8.5h-2.1v1.2a3.7 3.7 0 0 0-2.8-1.3c-2.2 0-3.9 1.8-3.9 4.3s1.7 4.3 3.9 4.3c1.3 0 2.4-.6 3-1.5.5 1.1 1.5 1.7 2.9 1.7 2.7 0 4.7-2.2 4.7-6.1C21.1 5.6 17.5 2 12.2 2zm-1.4 13c-1.2 0-2.1-.9-2.1-2.3s.9-2.3 2.1-2.3 2.1.9 2.1 2.3-.9 2.3-2.1 2.3z"/></svg>' },
+    patreon: { name: "Patreon", color: "#FF424D", placeholder: "https://patreon.com/username", svg: '<svg viewBox="0 0 24 24"><path d="M14.8 3a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM3 3h3.2v18H3V3z"/></svg>' },
+    bitcoin: { name: "Bitcoin", color: "#F7931A", placeholder: "bitcoin:your_wallet_address", svg: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.4 10.7c.9.4 1.4 1.1 1.2 2.3-.2 1.4-1.3 2.1-3.1 2.2v1.6h-1.2v-1.6h-1v1.6H9.1v-1.6H7.2l.3-1.4h.9c.4 0 .5-.2.5-.5V9c0-.3-.2-.5-.6-.5h-.8V7.2h1.9V5.6h1.2v1.6h1V5.6h1.2v1.6c1.6.2 2.6.9 2.5 2.2-.1 1-.6 1.6-1.4 1.9l.5 1.4z"/></svg>' },
+    ethereum: { name: "Ethereum", color: "#8C8C8C", placeholder: "0xYourEthereumAddress", svg: '<svg viewBox="0 0 24 24"><path d="M12 2 5.5 12.2 12 16l6.5-3.8L12 2zm0 15.6L5.5 13.8 12 22l6.5-8.2-6.5 3.8z"/></svg>' },
+    solana: { name: "Solana", color: "#9945FF", placeholder: "YourSolanaAddress", svg: '<svg viewBox="0 0 24 24"><path d="M5 6h15l-2 3H3l2-3zm14 5H4l2 3h15l-2-3zM5 16h15l-2 3H3l2-3z"/></svg>' },
+    email: { name: "Email", color: "#FFFFFF", placeholder: "mailto:you@domain.com", svg: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>' },
+    website: { name: "Add Custom URL", color: "#C084FC", placeholder: "https://your-link.com", svg: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4.1 13H7c.2 2.5 1.1 4.8 2.5 6.5l1.5.4zm0-3.9c-1.1-1.3-1.8-3-2-5h2v5zm0-7H9c.2-2 .9-3.7 2-5v5zm2 10.9V16h2c-.2 2-.9 3.7-2 3.9zm0-5.9V9h2c.2 1.6.2 3.4 0 5h-2zm0-7V4.1c1.1.2 1.8 1.9 2 3.9h-2zm3.5 12.5A12 12 0 0 0 19 13h2.9a8 8 0 0 1-5.4 6.5zM19 11a12 12 0 0 0-2.5-6.5A8 8 0 0 1 21.9 11H19z"/></svg>' }
   };
 
-  // Built-in SVG Data URIs so offline ZIP loads crisp graphics immediately
-  const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  // Built-in crisp SVGs so offline & first load never show broken images
+  ns.DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>' +
     '<rect width="200" height="200" fill="url(#g)"/>' +
@@ -114,7 +124,7 @@ window.BioStudio = window.BioStudio || {};
     '</svg>'
   );
 
-  const DEFAULT_DISCORD_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  ns.DEFAULT_DISCORD_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
     '<rect width="120" height="120" fill="#2b2d31"/>' +
     '<circle cx="60" cy="48" r="22" fill="#f472b6"/>' +
@@ -122,7 +132,7 @@ window.BioStudio = window.BioStudio || {};
     '</svg>'
   );
 
-  const DEFAULT_BG_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  ns.DEFAULT_BG_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">' +
     '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27292e"/><stop offset="55%" stop-color="#181a1f"/><stop offset="100%" stop-color="#0d0e11"/></linearGradient></defs>' +
     '<rect width="1600" height="900" fill="url(#sky)"/>' +
@@ -132,29 +142,110 @@ window.BioStudio = window.BioStudio || {};
     '</svg>'
   );
 
-  ns.createDefaultProfile = function (username = "tien") {
+  ns.TEMPLATES = [
+    {
+      id: "tien-electric",
+      title: "tien! — Electric Blue & Rain",
+      desc: "Dark glass card, Silkscreen pixel font, wavy blue lightning avatar ring & rain drizzle.",
+      patch: {
+        nameFont: "'Silkscreen', monospace",
+        bodyFont: "'Silkscreen', monospace",
+        bgEffect: "rain",
+        avatarEffect: "electric-blue",
+        nameEffect: "glow",
+        cardEffect: "tilt-3d",
+        cardOpacity: 62,
+        cardBlur: 18,
+        textColor: "#ffffff",
+        iconColor: "#ffffff"
+      }
+    },
+    {
+      id: "cyber-purple",
+      title: "Cyberpunk Violet Matrix",
+      desc: "Purple lightning frame, Orbitron display font, RGB glitch text & Matrix code rain.",
+      patch: {
+        nameFont: "'Orbitron', sans-serif",
+        bodyFont: "'JetBrains Mono', monospace",
+        bgEffect: "matrix",
+        avatarEffect: "electric-purple",
+        nameEffect: "glitch",
+        cardEffect: "pulse-border",
+        cardOpacity: 70,
+        cardBlur: 22,
+        textColor: "#e9d5ff",
+        iconColor: "#c084fc"
+      }
+    },
+    {
+      id: "sakura-frost",
+      title: "Sakura Moonlight Glass",
+      desc: "Falling cherry blossom petals, pure white angel halo & soft floating display title.",
+      patch: {
+        nameFont: "'Playfair Display', serif",
+        bodyFont: "'Space Grotesk', sans-serif",
+        bgEffect: "sakura",
+        avatarEffect: "angel-halo",
+        nameEffect: "float",
+        cardEffect: "glass-shimmer",
+        cardOpacity: 55,
+        cardBlur: 24,
+        textColor: "#fbcfe8",
+        iconColor: "#f9a8d4"
+      }
+    },
+    {
+      id: "crimson-inferno",
+      title: "Inferno RGB Pro",
+      desc: "Blazing fire avatar ring, rainbow flow typography & starfield shooting meteors.",
+      patch: {
+        nameFont: "'Syne', sans-serif",
+        bodyFont: "'Outfit', sans-serif",
+        bgEffect: "starfield",
+        avatarEffect: "fire-ring",
+        nameEffect: "rainbow",
+        cardEffect: "tilt-3d",
+        cardOpacity: 68,
+        cardBlur: 16,
+        textColor: "#ffffff",
+        iconColor: "#fb923c"
+      }
+    }
+  ];
+
+  ns.createDefaultProfile = function (username = "tien", overrides = {}) {
     return {
       id: "prof_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       username: username,
       name: username === "tien" ? "tien!" : username,
-      bio: "nice.",
-      badge: "?",
+      bio: username === "tien" ? "nice." : "",
+      badge: username === "tien" ? "?" : "",
       location: "HCM",
       likes: 0,
-      views: 2,
-      avatarUrl: DEFAULT_AVATAR_SVG,
-      bgUrl: DEFAULT_BG_SVG,
+      views: username === "tien" ? 2 : 0,
+      avatarUrl: ns.DEFAULT_AVATAR_SVG,
+      bgUrl: ns.DEFAULT_BG_SVG,
       bgType: "image",
+      cursorUrl: "",
+      cardOpacity: 62,
       cardBlur: 18,
       bgDim: 42,
       nameFont: "'Silkscreen', monospace",
       bodyFont: "'Silkscreen', monospace",
       nameSize: 36,
-      accentColor: "#ffffff",
+      accentColor: "#1b1b1b",
+      textColor: "#ffffff",
+      bgColor: "#080808",
+      iconColor: "#ffffff",
+      profileGradient: false,
+      glowUsername: true,
+      glowSocials: true,
+      glowBadges: true,
       bgEffect: "rain",
       avatarEffect: "electric-blue",
       nameEffect: "glow",
       cardEffect: "tilt-3d",
+      equippedBadges: username === "tien" ? ["verified"] : [],
       socials: [
         { platform: "discord", url: "https://discord.com" },
         { platform: "roblox", url: "https://www.roblox.com" }
@@ -165,7 +256,7 @@ window.BioStudio = window.BioStudio || {};
         username: "hw5u",
         status: "idle",
         activity: "last seen 12 hours ago",
-        avatarUrl: DEFAULT_DISCORD_AVATAR_SVG,
+        avatarUrl: ns.DEFAULT_DISCORD_AVATAR_SVG,
         btnText: "View Profile",
         btnUrl: "https://discord.com"
       },
@@ -176,7 +267,8 @@ window.BioStudio = window.BioStudio || {};
         audioFileName: "",
         coverUrl: "",
         volume: 75
-      }
+      },
+      ...overrides
     };
   };
 })(window.BioStudio);

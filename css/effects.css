@@ -1,8 +1,7 @@
 /* =========================================================
-   EFFECTS.CSS — Hiệu ứng Khung Avatar, Chữ Tên & Thẻ Profile
+   EFFECTS.CSS — Avatar Frame Effects, Text Effects & Card Effects
    ========================================================= */
 
-/* ----- 1. AVATAR FRAME EFFECTS ----- */
 .electric-svg {
   position: absolute;
   inset: -4px;
@@ -21,7 +20,6 @@
   pointer-events: none;
 }
 
-/* Electric Blue Wavy Energy (Default matching reference image) */
 .effect-electric-blue .electric-svg,
 .effect-electric-purple .electric-svg {
   display: block;
@@ -68,7 +66,6 @@
   100% { transform: rotate(360deg) scale(1.02); }
 }
 
-/* Neon Pulse Ring */
 .effect-neon-pulse .avatar-ring-css {
   border: 2.5px solid #38bdf8;
   box-shadow: 0 0 18px #38bdf8, inset 0 0 12px #38bdf8;
@@ -80,7 +77,6 @@
   50% { transform: scale(1.05); opacity: 0.45; }
 }
 
-/* RGB Spinning Gradient Ring */
 .effect-rgb-spin .avatar-ring-css {
   inset: 2px;
   background: conic-gradient(#ff0055, #ffcc00, #00ff88, #00ccff, #aa00ff, #ff0055);
@@ -92,7 +88,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* Fire Ring */
 .effect-fire-ring .avatar-ring-css {
   inset: 2px;
   background: conic-gradient(#f97316, #ef4444, #eab308, #dc2626, #f97316);
@@ -105,7 +100,6 @@
   100% { transform: rotate(25deg) scale(1.04); filter: brightness(1.25); }
 }
 
-/* Glitch Frame */
 .effect-glitch-frame .avatar-img {
   animation: avatarGlitch 2.8s infinite;
 }
@@ -117,13 +111,12 @@
   96% { transform: translate(-2px, 0); }
 }
 
-/* Angel Halo */
 .effect-angel-halo .avatar-ring-css {
   border: 2px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
 }
 
-/* ----- 2. NAME TEXT EFFECTS ----- */
+/* Name Text Effects */
 .profile-name.effect-glow {
   text-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 0 28px rgba(56, 189, 248, 0.25);
 }
@@ -171,7 +164,7 @@
   50% { transform: translateY(-4px); }
 }
 
-/* ----- 3. CARD SURFACE EFFECTS ----- */
+/* Card Surface Effects */
 .card-shimmer {
   position: absolute;
   inset: 0;
