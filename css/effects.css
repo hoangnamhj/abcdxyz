@@ -1,194 +1,65 @@
-/* =========================================================
-   EFFECTS.CSS — Avatar Frame Effects, Text Effects & Card Effects
-   ========================================================= */
-
-.electric-svg {
-  position: absolute;
-  inset: -4px;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  z-index: 1;
-  pointer-events: none;
-  display: none;
+/* Text Glow */
+.fx-glow {
+  color: var(--accent);
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-.avatar-ring-css {
-  position: absolute;
-  inset: 3px;
+/* Text Glitch */
+.fx-glitch {
+  position: relative;
+  text-shadow:
+    -1.5px 0 rgba(255, 45, 85, 0.8),
+    1.5px 0 rgba(0, 229, 255, 0.8);
+  animation: glitchJitter 2.4s infinite steps(2, end);
+}
+
+/* Typewriter Caret */
+.fx-typewriter::after {
+  content: "_";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: caretBlink 0.85s infinite;
+}
+
+/* Custom Cursor Glow Orb */
+.cursor-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  z-index: 1;
   pointer-events: none;
+  z-index: 99;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 65%, transparent) 0%, transparent 72%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: width 0.15s ease, height 0.15s ease;
 }
 
-.effect-electric-blue .electric-svg,
-.effect-electric-purple .electric-svg {
-  display: block;
+@keyframes pulseFade {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 
-.effect-electric-blue .electric-path {
-  fill: none;
-  stroke: #0ea5e9;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px #38bdf8);
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-.effect-electric-purple .electric-path {
-  fill: none;
-  stroke: #a855f7;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 7px #c084fc);
-}
-
-.electric-path.p1 {
-  stroke-dasharray: 42 18 24 14;
-  animation: electricSpin1 4.2s linear infinite;
-  transform-origin: 70px 70px;
-}
-
-.electric-path.p2 {
-  stroke-dasharray: 28 22 48 16;
-  opacity: 0.85;
-  animation: electricSpin2 3.1s linear infinite reverse;
-  transform-origin: 70px 70px;
-}
-
-@keyframes electricSpin1 {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.025); }
-  100% { transform: rotate(360deg) scale(1); }
-}
-
-@keyframes electricSpin2 {
-  0% { transform: rotate(0deg) scale(1.02); }
-  50% { transform: rotate(180deg) scale(0.985); }
-  100% { transform: rotate(360deg) scale(1.02); }
-}
-
-.effect-neon-pulse .avatar-ring-css {
-  border: 2.5px solid #38bdf8;
-  box-shadow: 0 0 18px #38bdf8, inset 0 0 12px #38bdf8;
-  animation: neonPulse 2s ease-in-out infinite;
-}
-
-@keyframes neonPulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.05); opacity: 0.45; }
-}
-
-.effect-rgb-spin .avatar-ring-css {
-  inset: 2px;
-  background: conic-gradient(#ff0055, #ffcc00, #00ff88, #00ccff, #aa00ff, #ff0055);
-  animation: spin360 2.4s linear infinite;
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
-}
-
-@keyframes spin360 {
-  to { transform: rotate(360deg); }
-}
-
-.effect-fire-ring .avatar-ring-css {
-  inset: 2px;
-  background: conic-gradient(#f97316, #ef4444, #eab308, #dc2626, #f97316);
-  box-shadow: 0 0 20px rgba(249, 115, 22, 0.75);
-  animation: fireFlicker 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes fireFlicker {
-  0% { transform: rotate(0deg) scale(1); filter: brightness(1); }
-  100% { transform: rotate(25deg) scale(1.04); filter: brightness(1.25); }
-}
-
-.effect-glitch-frame .avatar-img {
-  animation: avatarGlitch 2.8s infinite;
-}
-
-@keyframes avatarGlitch {
-  0%, 90%, 100% { transform: translate(0, 0); filter: none; }
-  92% { transform: translate(-3px, 1px); filter: drop-shadow(3px 0 #ff0055) drop-shadow(-3px 0 #00f0ff); }
-  94% { transform: translate(3px, -1px); filter: drop-shadow(-3px 0 #ff0055) drop-shadow(3px 0 #00f0ff); }
-  96% { transform: translate(-2px, 0); }
-}
-
-.effect-angel-halo .avatar-ring-css {
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
-}
-
-/* Name Text Effects */
-.profile-name.effect-glow {
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 0 28px rgba(56, 189, 248, 0.25);
-}
-
-.profile-name.effect-glitch {
-  animation: textGlitch 2.5s infinite;
-}
-
-@keyframes textGlitch {
-  0%, 88%, 100% { text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); transform: skewX(0deg); }
-  90% { text-shadow: -3px 0 #ff0055, 3px 0 #00f0ff; transform: skewX(-6deg); }
-  93% { text-shadow: 3px 0 #ff0055, -3px 0 #00f0ff; transform: skewX(6deg); }
-  96% { text-shadow: -2px 0 #ff0055, 2px 0 #00f0ff; transform: skewX(0deg); }
-}
-
-.profile-name.effect-rainbow {
-  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #ff6b6b);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  animation: rainbowFlow 3.5s linear infinite;
-}
-
-@keyframes rainbowFlow {
-  to { background-position: 200% center; }
-}
-
-.profile-name.effect-neon-flicker {
-  text-shadow: 0 0 8px #38bdf8, 0 0 20px #0284c7, 0 0 36px #0369a1;
-  animation: neonFlicker 3.2s infinite;
-}
-
-@keyframes neonFlicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: 0.45; }
-}
-
-.profile-name.effect-float {
-  animation: gentleFloat 3s ease-in-out infinite;
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-/* Card Surface Effects */
-.card-shimmer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 50%, transparent 70%);
-  transform: translateX(-100%);
-  display: none;
-}
-
-.card-glass-shimmer .card-shimmer {
-  display: block;
-  animation: shimmerSweep 4.5s infinite;
-}
-
-@keyframes shimmerSweep {
-  0% { transform: translateX(-120%); }
-  45%, 100% { transform: translateX(120%); }
-}
-
-.card-pulse-border {
-  animation: cardBorderGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes cardBorderGlow {
-  from { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
-  to { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 24px 60px rgba(14, 165, 233, 0.22); }
+@keyframes glitchJitter {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+  }
+  94% {
+    transform: translate(-2px, 1px);
+  }
+  96% {
+    transform: translate(2px, -1px);
+  }
+  98% {
+    transform: translate(-1px, -1px);
+  }
 }

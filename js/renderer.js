@@ -1,228 +1,215 @@
-/* =========================================================
-   RENDERER.JS — Đồng bộ State Profile lên giao diện Preview & Editor
-   ========================================================= */
+(function () {
+  window.BioStudio = window.BioStudio || {};
+  const { SOCIAL_PLATFORMS, BADGE_CATALOG, FONT_MAP } = window.BioStudio.Config;
+  const { SOCIAL_SVGS, BADGE_SVGS } = window.BioStudio.Icons;
+  const { syncDiscord } = window.BioStudio.Discord;
+  const { syncAudio } = window.BioStudio.Player;
+  const { setupParticles, applyNameEffect } = window.BioStudio.Effects;
 
-window.BioStudio = window.BioStudio || {};
+  function hexToRgb(hex) {
+    const clean = (hex || "#0d0f14").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return "13, 15, 20";
+    return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+  }
 
-(function (ns) {
-  ns.Renderer = {
-    renderAll(profile) {
-      this.renderPreview(profile);
-      this.renderEditorInputs(profile);
-      ns.Storage.syncLocationHash(profile.username);
-    },
+  function resolveSocialUrl(platformKey, rawValue) {
+    const val = (rawValue || "").trim();
+    if (!val) return "#";
+    if (/^(https?:\/\/|mailto:)/i.test(val)) return val;
+    const platform = SOCIAL_PLATFORMS[platformKey] || SOCIAL_PLATFORMS.custom;
+    return platform.baseUrl + val.replace(/^@/, "");
+  }
 
-    renderPreview(p) {
-      const root = document.documentElement;
-      root.style.setProperty("--font-display", p.nameFont);
-      root.style.setProperty("--font-body", p.bodyFont);
-      root.style.setProperty("--name-size", p.nameSize + "px");
-      root.style.setProperty("--accent-color", p.accentColor);
-      root.style.setProperty("--card-blur", p.cardBlur + "px");
-      root.style.setProperty("--bg-dim", (p.bgDim / 100).toFixed(2));
+  function renderProfile(profile) {
+    const root = document.documentElement;
+    const t = profile.theme;
+    const m = profile.media;
 
-      // Background Image or Video
-      const bgImg = document.getElementById("bg-image");
-      const bgVid = document.getElementById("bg-video");
-      if (p.bgType === "video" && p.bgUrl) {
-        bgImg.classList.add("hidden");
-        bgVid.classList.remove("hidden");
-        if (bgVid.src !== p.bgUrl) bgVid.src = p.bgUrl;
-      } else {
-        bgVid.classList.add("hidden");
-        bgImg.classList.remove("hidden");
-        if (bgImg.src !== p.bgUrl) bgImg.src = p.bgUrl;
+    // CSS Variables
+    root.style.setProperty("--accent", t.accentColor || "#ffffff");
+    root.style.setProperty("--card-bg-rgb", hexToRgb(t.cardBg));
+    root.style.setProperty("--card-opacity", ((t.cardOpacity ?? 62) / 100).toFixed(2));
+    root.style.setProperty("--card-blur", (t.cardBlur ?? 16) + "px");
+    root.style.setProperty("--card-radius", (t.cardRadius ?? 20) + "px");
+    root.style.setProperty("--font-main", FONT_MAP[t.font] || FONT_MAP.pixel);
+
+    // Top URL pill & Page title
+    const slug = (profile.slug || "").trim();
+    const displayName = (profile.displayName || "").trim();
+    document.getElementById("preview-url-pill").textContent = "abc.xyz/" + (slug || "username");
+    document.title = displayName ? `${displayName} — BioLinks` : "BioLinks Profile Studio";
+
+    // Background Media
+    const bgImg = document.getElementById("bg-image");
+    const bgVid = document.getElementById("bg-video");
+    const bgOverlay = document.getElementById("bg-overlay");
+    const bgUrl = (m.bgUrl || "").trim();
+
+    bgOverlay.style.background = `rgba(5, 6, 9, ${((m.bgDim ?? 55) / 100).toFixed(2)})`;
+    const blurFilter = (m.bgBlur || 0) > 0 ? `blur(${m.bgBlur}px)` : "none";
+
+    if (m.bgType === "image" && bgUrl) {
+      bgVid.pause();
+      bgVid.classList.add("hidden");
+      bgImg.src = bgUrl;
+      bgImg.style.filter = blurFilter;
+      bgImg.classList.remove("hidden");
+    } else if (m.bgType === "video" && bgUrl) {
+      bgImg.classList.add("hidden");
+      if (bgVid.getAttribute("src") !== bgUrl) {
+        bgVid.src = bgUrl;
       }
+      bgVid.style.filter = blurFilter;
+      bgVid.classList.remove("hidden");
+      bgVid.play().catch(() => {});
+    } else {
+      bgImg.classList.add("hidden");
+      bgVid.pause();
+      bgVid.classList.add("hidden");
+    }
 
-      // Canvas Background Effect
-      ns.EffectsEngine.setMode(p.bgEffect);
+    // Enter Overlay text
+    document.getElementById("enter-text").textContent = (m.enterText || "").trim() || "click to enter...";
 
-      // Avatar & Badge & Frame Effect
-      document.getElementById("preview-avatar").src = p.avatarUrl;
-      document.getElementById("preview-badge").textContent = p.badge || "";
+    // Views & Badges Row
+    const metaRow = document.getElementById("card-meta-row");
+    const viewsPill = document.getElementById("views-pill");
+    const badgesList = document.getElementById("badges-list");
 
-      const avatarWrap = document.getElementById("avatar-wrapper");
-      avatarWrap.className = "avatar-wrapper effect-" + (p.avatarEffect || "none");
+    if (profile.showViews) {
+      viewsPill.classList.remove("hidden");
+      document.getElementById("views-count").textContent = Number(profile.views || 0).toLocaleString();
+    } else {
+      viewsPill.classList.add("hidden");
+    }
 
-      // Name, Bio & Name Text Effect
-      const nameEl = document.getElementById("preview-name");
-      nameEl.textContent = p.name || p.username;
-      nameEl.className = "profile-name effect-" + (p.nameEffect || "none");
-      document.getElementById("preview-bio").textContent = p.bio || "";
+    badgesList.innerHTML = "";
+    const activeBadges = Array.isArray(profile.badges) ? profile.badges : [];
+    activeBadges.forEach((bId) => {
+      const meta = BADGE_CATALOG.find((item) => item.id === bId);
+      if (!meta) return;
+      const span = document.createElement("span");
+      span.className = "badge-chip";
+      span.title = meta.label;
+      span.innerHTML = BADGE_SVGS[bId] || "";
+      badgesList.appendChild(span);
+    });
 
-      // Card Surface Effect
-      const mainCard = document.getElementById("main-card");
-      mainCard.classList.remove("card-glass-shimmer", "card-pulse-border");
-      if (p.cardEffect === "glass-shimmer") mainCard.classList.add("card-glass-shimmer");
-      if (p.cardEffect === "pulse-border") mainCard.classList.add("card-pulse-border");
+    if (profile.showViews || activeBadges.length > 0) {
+      metaRow.classList.remove("hidden");
+    } else {
+      metaRow.classList.add("hidden");
+    }
 
-      // Social Icons Row
-      const socialRow = document.getElementById("preview-socials");
-      socialRow.innerHTML = "";
-      (p.socials || []).forEach((item) => {
-        const meta = ns.SOCIAL_PLATFORMS[item.platform] || ns.SOCIAL_PLATFORMS.website;
+    // Avatar
+    const avatarImg = document.getElementById("profile-avatar");
+    const avatarPh = document.getElementById("avatar-placeholder");
+    const avatarUrl = (profile.avatar || "").trim();
+    if (avatarUrl) {
+      avatarImg.src = avatarUrl;
+      avatarImg.classList.remove("hidden");
+      avatarPh.classList.add("hidden");
+    } else {
+      avatarImg.classList.add("hidden");
+      avatarPh.classList.remove("hidden");
+    }
+
+    // Name & Placeholder handling (no hardcoded 'tien!' fallback)
+    const nameEl = document.getElementById("profile-name");
+    if (displayName) {
+      nameEl.classList.remove("is-placeholder");
+      applyNameEffect(nameEl, displayName, t.nameFx, false);
+    } else {
+      nameEl.classList.add("is-placeholder");
+      applyNameEffect(nameEl, "Your Name", "none", true);
+    }
+
+    // Location
+    const locEl = document.getElementById("profile-location");
+    const locText = (profile.location || "").trim();
+    if (locText) {
+      locEl.textContent = "⌖ " + locText;
+      locEl.classList.remove("hidden");
+    } else {
+      locEl.classList.add("hidden");
+    }
+
+    // Bio
+    const bioEl = document.getElementById("profile-bio");
+    const bioText = (profile.bio || "").trim();
+    if (bioText) {
+      bioEl.textContent = bioText;
+      bioEl.classList.remove("hidden");
+    } else {
+      bioEl.classList.add("hidden");
+    }
+
+    // Discord Presence
+    syncDiscord(profile.discord);
+
+    // Social Icons (Hidden when empty — no pre-populated platforms)
+    const socialsRow = document.getElementById("socials-row");
+    socialsRow.innerHTML = "";
+    const socials = Array.isArray(profile.socials) ? profile.socials : [];
+    if (socials.length > 0) {
+      socialsRow.classList.remove("hidden");
+      socials.forEach((item) => {
+        const plat = SOCIAL_PLATFORMS[item.platform] || SOCIAL_PLATFORMS.custom;
         const a = document.createElement("a");
-        a.className = "social-link";
-        a.href = item.url || "#";
+        a.className = "social-icon-btn";
+        a.href = resolveSocialUrl(item.platform, item.value);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.title = meta.name;
-        a.innerHTML = meta.svg;
-        socialRow.appendChild(a);
+        a.title = plat.label;
+        a.innerHTML = SOCIAL_SVGS[item.platform] || SOCIAL_SVGS.custom;
+        socialsRow.appendChild(a);
       });
-
-      // Discord Status Sub-card
-      const discordBox = document.getElementById("discord-box");
-      if (p.discord.mode === "hidden") {
-        discordBox.classList.add("hidden");
-      } else {
-        discordBox.classList.remove("hidden");
-        document.getElementById("discord-avatar").src = p.discord.avatarUrl;
-        document.getElementById("discord-username").textContent = p.discord.username || "Discord";
-        document.getElementById("discord-activity").textContent = p.discord.activity || "";
-
-        const dot = document.getElementById("discord-status-dot");
-        dot.className = "discord-status-dot status-" + (p.discord.status || "offline");
-
-        const livePill = document.getElementById("discord-live-pill");
-        if (p.discord.mode === "lanyard") {
-          livePill.classList.remove("hidden");
-        } else {
-          livePill.classList.add("hidden");
-        }
-
-        const btn = document.getElementById("discord-btn");
-        btn.textContent = p.discord.btnText || "View Profile";
-        btn.href = p.discord.btnUrl || "#";
-      }
-
-      // Stats Bar
-      document.getElementById("preview-likes").textContent = p.likes ?? 0;
-      document.getElementById("preview-views").textContent = p.views ?? 0;
-      document.getElementById("preview-location").textContent = p.location || "HCM";
-
-      // Music Card
-      const musicCard = document.getElementById("music-card");
-      if (p.music.visible === false) {
-        musicCard.classList.add("hidden");
-      } else {
-        musicCard.classList.remove("hidden");
-        document.getElementById("music-title").textContent = p.music.title || "4...";
-        const coverImg = document.getElementById("music-cover-img");
-        const noteIcon = document.getElementById("music-default-icon");
-        if (p.music.coverUrl) {
-          coverImg.src = p.music.coverUrl;
-          coverImg.classList.remove("hidden");
-          noteIcon.classList.add("hidden");
-        } else {
-          coverImg.classList.add("hidden");
-          noteIcon.classList.remove("hidden");
-        }
-        ns.MusicPlayer.loadTrack(p.music);
-      }
-
-      // Page Title
-      document.title = `abc.xyz/${p.username} — ${p.name}`;
-    },
-
-    renderEditorInputs(p) {
-      // Profile Selector Dropdown
-      const sel = document.getElementById("profile-select");
-      sel.innerHTML = "";
-      ns.Storage.profiles.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = `abc.xyz/${item.username}`;
-        if (item.id === p.id) opt.selected = true;
-        sel.appendChild(opt);
-      });
-
-      document.getElementById("topbar-username").value = p.username;
-      document.getElementById("inp-username").value = p.username;
-      document.getElementById("inp-name").value = p.name;
-      document.getElementById("inp-badge").value = p.badge;
-      document.getElementById("inp-bio").value = p.bio;
-      document.getElementById("inp-location").value = p.location;
-      document.getElementById("inp-likes").value = p.likes;
-      document.getElementById("inp-views").value = p.views;
-
-      document.getElementById("inp-avatar-url").value = p.avatarUrl.startsWith("data:image/svg") ? "" : p.avatarUrl;
-      document.getElementById("inp-bg-url").value = p.bgUrl.startsWith("data:image/svg") ? "" : p.bgUrl;
-      document.getElementById("inp-blur").value = p.cardBlur;
-      document.getElementById("val-blur").textContent = p.cardBlur;
-      document.getElementById("inp-dim").value = p.bgDim;
-      document.getElementById("val-dim").textContent = p.bgDim;
-
-      // Fonts & Effects
-      document.getElementById("sel-name-font").value = p.nameFont;
-      document.getElementById("sel-body-font").value = p.bodyFont;
-      document.getElementById("inp-name-size").value = p.nameSize;
-      document.getElementById("val-name-size").textContent = p.nameSize;
-      document.getElementById("inp-accent-color").value = p.accentColor;
-
-      document.getElementById("sel-bg-effect").value = p.bgEffect;
-      document.getElementById("sel-avatar-effect").value = p.avatarEffect;
-      document.getElementById("sel-name-effect").value = p.nameEffect;
-      document.getElementById("sel-card-effect").value = p.cardEffect;
-
-      // Discord Tab
-      document.getElementById("sel-discord-mode").value = p.discord.mode;
-      const lanyardBox = document.getElementById("discord-lanyard-fields");
-      const manualBox = document.getElementById("discord-manual-fields");
-      if (p.discord.mode === "lanyard") {
-        lanyardBox.classList.remove("hidden");
-        manualBox.classList.add("hidden");
-      } else {
-        lanyardBox.classList.add("hidden");
-        manualBox.classList.remove("hidden");
-      }
-
-      document.getElementById("inp-discord-id").value = p.discord.userId || "";
-      document.getElementById("inp-discord-name").value = p.discord.username || "";
-      document.getElementById("sel-discord-status").value = p.discord.status || "idle";
-      document.getElementById("inp-discord-activity").value = p.discord.activity || "";
-      document.getElementById("inp-discord-avatar").value = p.discord.avatarUrl.startsWith("data:image/svg") ? "" : p.discord.avatarUrl;
-      document.getElementById("inp-discord-btn-text").value = p.discord.btnText || "View Profile";
-      document.getElementById("inp-discord-btn-url").value = p.discord.btnUrl || "";
-
-      // Socials List inside Editor
-      this.renderSocialEditorList(p);
-
-      // Music Tab
-      document.getElementById("sel-music-visible").value = String(p.music.visible !== false);
-      document.getElementById("inp-music-title").value = p.music.title || "";
-      document.getElementById("inp-music-cover").value = p.music.coverUrl || "";
-      document.getElementById("inp-volume").value = p.music.volume ?? 75;
-      document.getElementById("val-volume").textContent = p.music.volume ?? 75;
-      document.getElementById("uploaded-audio-name").textContent = p.music.audioFileName
-        ? `File: ${p.music.audioFileName}`
-        : "Đang dùng âm thanh mẫu mặc định";
-    },
-
-    renderSocialEditorList(p) {
-      const container = document.getElementById("social-list-editor");
-      container.innerHTML = "";
-      (p.socials || []).forEach((s, idx) => {
-        const meta = ns.SOCIAL_PLATFORMS[s.platform] || ns.SOCIAL_PLATFORMS.website;
-        const row = document.createElement("div");
-        row.className = "social-editor-item";
-        row.innerHTML = `
-          <div class="social-editor-meta">
-            ${meta.svg}
-            <div>
-              <div style="font-weight:600;color:#fff;">${meta.name}</div>
-              <div class="social-editor-url">${s.url}</div>
-            </div>
-          </div>
-          <button class="remove-social-btn" data-idx="${idx}" type="button">Xóa</button>
-        `;
-        row.querySelector(".remove-social-btn").addEventListener("click", () => {
-          p.socials.splice(idx, 1);
-          ns.Storage.save();
-          this.renderAll(p);
-        });
-        container.appendChild(row);
-      });
+    } else {
+      socialsRow.classList.add("hidden");
     }
+
+    // Featured Links Stack
+    const linksStack = document.getElementById("links-stack");
+    linksStack.innerHTML = "";
+    const links = Array.isArray(profile.links) ? profile.links : [];
+    if (links.length > 0) {
+      linksStack.classList.remove("hidden");
+      links.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.className = "link-banner-btn";
+        a.href = resolveSocialUrl("custom", lnk.url);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `
+          <div>
+            <span class="link-banner-title">${escapeHtml(lnk.title || "Link")}</span>
+            ${lnk.subtitle ? `<span class="link-banner-sub">${escapeHtml(lnk.subtitle)}</span>` : ""}
+          </div>
+          <span>↗</span>
+        `;
+        linksStack.appendChild(a);
+      });
+    } else {
+      linksStack.classList.add("hidden");
+    }
+
+    // Audio & Ambient Particles
+    syncAudio(m);
+    setupParticles(t.particleFx);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  window.BioStudio.Renderer = {
+    renderProfile,
+    resolveSocialUrl
   };
-})(window.BioStudio);
+})();

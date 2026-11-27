@@ -1,95 +1,114 @@
-/* =========================================================
-   DISCORD.JS — Kết nối Lanyard API đồng bộ trạng thái Discord thật
-   ========================================================= */
+(function () {
+  window.BioStudio = window.BioStudio || {};
 
-window.BioStudio = window.BioStudio || {};
+  let pollTimer = null;
+  let lastFetchedId = "";
 
-(function (ns) {
-  ns.DiscordSync = {
-    pollTimer: null,
-    lastFetchedId: null,
-
-    async fetchLanyard(userId) {
-      const cleanId = (userId || "").trim();
-      if (!/^\d{17,20}$/.test(cleanId)) {
-        return { ok: false, message: "Discord User ID phải gồm 17–20 chữ số." };
-      }
-
-      try {
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${cleanId}`);
-        const json = await res.json();
-
-        if (!res.ok || !json.success || !json.data) {
-          return {
-            ok: false,
-            message: "Không tìm thấy ID trên Lanyard (tài khoản cần vào server discord.gg/lanyard)."
-          };
-        }
-
-        const d = json.data;
-        const user = d.discord_user || {};
-        const avatarHash = user.avatar;
-        const avatarUrl = avatarHash
-          ? `https://cdn.discordapp.com/avatars/${user.id}/${avatarHash}.${avatarHash.startsWith("a_") ? "gif" : "png"}?size=128`
-          : `https://cdn.discordapp.com/embed/avatars/${Number(user.discriminator || 0) % 5}.png`;
-
-        // Determine richest activity text
-        let activityText = "Offline";
-        if (d.listening_to_spotify && d.spotify) {
-          activityText = `Listening to ${d.spotify.song} — ${d.spotify.artist}`;
-        } else if (Array.isArray(d.activities) && d.activities.length > 0) {
-          const custom = d.activities.find((a) => a.type === 4);
-          const playing = d.activities.find((a) => a.type !== 4);
-          if (playing) {
-            activityText = `${playing.name}${playing.details ? ": " + playing.details : ""}`;
-          } else if (custom && custom.state) {
-            activityText = custom.state;
-          } else {
-            activityText = this.formatStatusLabel(d.discord_status);
-          }
-        } else {
-          activityText = this.formatStatusLabel(d.discord_status);
-        }
-
-        return {
-          ok: true,
-          data: {
-            username: user.global_name || user.username || "Discord User",
-            status: d.discord_status || "offline",
-            activity: activityText,
-            avatarUrl: avatarUrl,
-            btnUrl: `https://discord.com/users/${user.id}`
-          }
-        };
-      } catch (err) {
-        return {
-          ok: false,
-          message: "Lỗi kết nối mạng tới Lanyard API."
-        };
-      }
-    },
-
-    formatStatusLabel(status) {
-      const map = {
-        online: "Online",
-        idle: "Idle — Away",
-        dnd: "Do Not Disturb",
-        offline: "Offline"
-      };
-      return map[status] || "Offline";
-    },
-
-    startAutoPoll(getProfileFn, onUpdatedFn) {
-      if (this.pollTimer) clearInterval(this.pollTimer);
-      this.pollTimer = setInterval(async () => {
-        const prof = getProfileFn();
-        if (!prof || prof.discord.mode !== "lanyard" || !prof.discord.userId) return;
-        const result = await this.fetchLanyard(prof.discord.userId);
-        if (result.ok) {
-          Object.assign(prof.discord, result.data);
-          onUpdatedFn(prof);
-        }
-      }, 15000);
+  function stopPolling() {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
     }
+  }
+
+  function formatActivity(data) {
+    if (data.listening_to_spotify && data.spotify) {
+      return "Listening to " + data.spotify.song + " — " + data.spotify.artist;
+    }
+    const activities = Array.isArray(data.activities) ? data.activities : [];
+    const custom = activities.find((a) => a.type === 4 && a.state);
+    const game = activities.find((a) => a.type !== 4);
+
+    if (game) {
+      return (game.type === 2 ? "Listening to " : "Playing ") + game.name + (game.details ? " (" + game.details + ")" : "");
+    }
+    if (custom) {
+      return (custom.emoji && custom.emoji.name ? custom.emoji.name + " " : "") + custom.state;
+    }
+    const map = {
+      online: "Online",
+      idle: "Idle",
+      dnd: "Do Not Disturb",
+      offline: "Offline"
+    };
+    return map[data.discord_status] || "Offline";
+  }
+
+  async function fetchLanyard(userId, fallbackConfig) {
+    const box = document.getElementById("discord-box");
+    const avatarEl = document.getElementById("discord-avatar");
+    const badgeEl = document.getElementById("discord-status-badge");
+    const userEl = document.getElementById("discord-username");
+    const actEl = document.getElementById("discord-activity");
+    const cardStatusDot = document.getElementById("avatar-status-dot");
+
+    if (!userId || !/^\d{17,20}$/.test(userId.trim())) {
+      userEl.textContent = fallbackConfig.username || "Discord";
+      actEl.textContent = fallbackConfig.customStatus || "Nhập Discord User ID hợp lệ để đồng bộ";
+      badgeEl.className = "discord-status-badge offline";
+      cardStatusDot.classList.add("hidden");
+      return;
+    }
+
+    try {
+      const res = await fetch("https://api.lanyard.rest/v1/users/" + encodeURIComponent(userId.trim()));
+      const json = await res.json();
+      if (!json.success || !json.data) {
+        throw new Error("User not monitored by Lanyard");
+      }
+      const d = json.data;
+      const u = d.discord_user;
+      const status = d.discord_status || "offline";
+
+      const avatarUrl = u.avatar
+        ? "https://cdn.discordapp.com/avatars/" + u.id + "/" + u.avatar + "." + (u.avatar.startsWith("a_") ? "gif" : "png") + "?size=128"
+        : "https://cdn.discordapp.com/embed/avatars/0.png";
+
+      avatarEl.src = avatarUrl;
+      userEl.textContent = u.global_name || u.username || fallbackConfig.username || "Discord User";
+      actEl.textContent = fallbackConfig.customStatus || formatActivity(d);
+
+      badgeEl.className = "discord-status-badge " + status;
+      cardStatusDot.className = "avatar-status-dot " + status;
+      box.classList.remove("hidden");
+    } catch (err) {
+      userEl.textContent = fallbackConfig.username || "Discord User";
+      actEl.textContent = fallbackConfig.customStatus || "Chưa kết nối Lanyard (hoặc ID chưa tham gia server Lanyard)";
+      badgeEl.className = "discord-status-badge offline";
+      cardStatusDot.classList.add("hidden");
+    }
+  }
+
+  function syncDiscord(discordCfg) {
+    const box = document.getElementById("discord-box");
+    const cardStatusDot = document.getElementById("avatar-status-dot");
+
+    if (!discordCfg || !discordCfg.enabled) {
+      stopPolling();
+      lastFetchedId = "";
+      box.classList.add("hidden");
+      cardStatusDot.classList.add("hidden");
+      return;
+    }
+
+    box.classList.remove("hidden");
+    const id = (discordCfg.userId || "").trim();
+
+    if (id !== lastFetchedId) {
+      stopPolling();
+      lastFetchedId = id;
+      fetchLanyard(id, discordCfg);
+      if (/^\d{17,20}$/.test(id)) {
+        pollTimer = setInterval(() => fetchLanyard(id, discordCfg), 20000);
+      }
+    } else if (!/^\d{17,20}$/.test(id)) {
+      document.getElementById("discord-username").textContent = discordCfg.username || "Discord";
+      document.getElementById("discord-activity").textContent = discordCfg.customStatus || "Chưa nhập Discord User ID";
+    }
+  }
+
+  window.BioStudio.Discord = {
+    syncDiscord,
+    stopPolling
   };
-})(window.BioStudio);
+})();

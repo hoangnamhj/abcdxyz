@@ -1,205 +1,101 @@
-/* =========================================================
-   PLAYER.JS — Trình phát nhạc nền (Upload file MP3/WAV/OGG + Ambient Synth)
-   ========================================================= */
+(function () {
+  window.BioStudio = window.BioStudio || {};
 
-window.BioStudio = window.BioStudio || {};
+  let currentSrc = "";
 
-(function (ns) {
-  ns.MusicPlayer = {
-    audio: null,
-    isPlaying: false,
-    demoTimer: null,
-    demoCurrent: 3,
-    demoDuration: 180,
-    audioCtx: null,
-    noiseNode: null,
-    gainNode: null,
+  function initPlayer() {
+    const audio = document.getElementById("bg-audio");
+    const playBtn = document.getElementById("audio-play-btn");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
+    const muteBtn = document.getElementById("audio-mute-btn");
+    const volSlider = document.getElementById("audio-volume");
+    const progWrap = document.getElementById("audio-progress-wrap");
+    const progBar = document.getElementById("audio-progress-bar");
 
-    init() {
-      this.audio = document.getElementById("audio-element");
-      const btnPlay = document.getElementById("btn-play-pause");
-      const btnPrev = document.getElementById("btn-prev-track");
-      const btnNext = document.getElementById("btn-next-track");
-      const seek = document.getElementById("music-seek");
+    audio.volume = parseFloat(volSlider.value || "0.5");
 
-      btnPlay.addEventListener("click", () => this.toggle());
-      btnPrev.addEventListener("click", () => this.restart());
-      btnNext.addEventListener("click", () => this.restart());
-
-      seek.addEventListener("input", () => {
-        const val = Number(seek.value);
-        if (this.hasUploadedFile()) {
-          this.audio.currentTime = val;
-        } else {
-          this.demoCurrent = val;
-          this.updateTimeLabels(this.demoCurrent, this.demoDuration);
-        }
-      });
-
-      this.audio.addEventListener("timeupdate", () => {
-        if (!this.hasUploadedFile()) return;
-        const cur = Math.floor(this.audio.currentTime || 0);
-        const dur = Math.floor(this.audio.duration || 0);
-        seek.max = dur || 100;
-        seek.value = cur;
-        this.updateTimeLabels(cur, dur);
-      });
-
-      this.audio.addEventListener("ended", () => {
-        this.audio.currentTime = 0;
-        this.audio.play().catch(() => {});
-      });
-    },
-
-    hasUploadedFile() {
-      return Boolean(this.audio && this.audio.getAttribute("src"));
-    },
-
-    loadTrack(musicState) {
-      if (!this.audio) return;
-      this.audio.volume = (musicState.volume ?? 75) / 100;
-      if (this.gainNode) {
-        this.gainNode.gain.value = ((musicState.volume ?? 75) / 100) * 0.08;
-      }
-
-      if (musicState.audioUrl) {
-        if (this.audio.getAttribute("src") !== musicState.audioUrl) {
-          this.audio.setAttribute("src", musicState.audioUrl);
-        }
-        document.getElementById("music-badge").textContent = "AUDIO";
-      } else {
-        this.audio.removeAttribute("src");
-        document.getElementById("music-badge").textContent = "RAIN";
-        this.updateTimeLabels(this.demoCurrent, this.demoDuration);
-      }
-    },
-
-    setVolume(volPercent) {
-      if (this.audio) this.audio.volume = volPercent / 100;
-      if (this.gainNode) this.gainNode.gain.value = (volPercent / 100) * 0.08;
-    },
-
-    toggle() {
-      if (this.isPlaying) {
-        this.pause();
-      } else {
-        this.play();
-      }
-    },
-
-    play() {
-      this.isPlaying = true;
-      this.syncPlayIcons();
-
-      if (this.hasUploadedFile()) {
-        this.stopAmbientSynth();
-        this.audio.play().catch(() => {
-          this.isPlaying = false;
-          this.syncPlayIcons();
-        });
-      } else {
-        this.startAmbientSynth();
-        clearInterval(this.demoTimer);
-        this.demoTimer = setInterval(() => {
-          this.demoCurrent = (this.demoCurrent + 1) % this.demoDuration;
-          const seek = document.getElementById("music-seek");
-          seek.max = this.demoDuration;
-          seek.value = this.demoCurrent;
-          this.updateTimeLabels(this.demoCurrent, this.demoDuration);
-        }, 1000);
-      }
-    },
-
-    pause() {
-      this.isPlaying = false;
-      this.syncPlayIcons();
-      if (this.audio) this.audio.pause();
-      clearInterval(this.demoTimer);
-      this.stopAmbientSynth();
-    },
-
-    restart() {
-      if (this.hasUploadedFile()) {
-        this.audio.currentTime = 0;
-      } else {
-        this.demoCurrent = 0;
-        document.getElementById("music-seek").value = 0;
-        this.updateTimeLabels(0, this.demoDuration);
-      }
-    },
-
-    startAmbientSynth() {
-      try {
-        if (!this.audioCtx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.audioCtx = new AudioCtx();
-        }
-        if (this.audioCtx.state === "suspended") {
-          this.audioCtx.resume();
-        }
-        if (this.noiseNode) return;
-
-        const bufferSize = this.audioCtx.sampleRate * 2;
-        const buffer = this.audioCtx.createBuffer(1, bufferSize, this.audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          data[i] = (lastOut + 0.02 * white) / 1.02;
-          lastOut = data[i];
-          data[i] *= 2.5;
-        }
-
-        const source = this.audioCtx.createBufferSource();
-        source.buffer = buffer;
-        source.loop = true;
-
-        const filter = this.audioCtx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 650;
-
-        const gain = this.audioCtx.createGain();
-        gain.gain.value = (this.audio ? this.audio.volume : 0.75) * 0.08;
-
-        source.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.audioCtx.destination);
-        source.start();
-
-        this.noiseNode = source;
-        this.gainNode = gain;
-      } catch (_) {}
-    },
-
-    stopAmbientSynth() {
-      if (this.noiseNode) {
-        try { this.noiseNode.stop(); } catch (_) {}
-        this.noiseNode = null;
-      }
-    },
-
-    syncPlayIcons() {
-      const iconPlay = document.getElementById("icon-play");
-      const iconPause = document.getElementById("icon-pause");
-      if (this.isPlaying) {
-        iconPlay.classList.add("hidden");
-        iconPause.classList.remove("hidden");
-      } else {
+    function updatePlayIcons() {
+      if (audio.paused) {
         iconPlay.classList.remove("hidden");
         iconPause.classList.add("hidden");
+      } else {
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
       }
-    },
-
-    updateTimeLabels(curSec, durSec) {
-      document.getElementById("music-current").textContent = this.formatTime(curSec);
-      document.getElementById("music-duration").textContent = this.formatTime(durSec || 180);
-    },
-
-    formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? "0" : ""}${r}`;
     }
+
+    playBtn.addEventListener("click", () => {
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteBtn.style.opacity = audio.muted ? "0.45" : "1";
+    });
+
+    volSlider.addEventListener("input", (e) => {
+      audio.volume = parseFloat(e.target.value);
+      if (audio.volume > 0 && audio.muted) {
+        audio.muted = false;
+        muteBtn.style.opacity = "1";
+      }
+    });
+
+    progWrap.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    audio.addEventListener("play", updatePlayIcons);
+    audio.addEventListener("pause", updatePlayIcons);
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      progBar.style.width = ((audio.currentTime / audio.duration) * 100).toFixed(2) + "%";
+    });
+  }
+
+  function syncAudio(media) {
+    const widget = document.getElementById("audio-widget");
+    const audio = document.getElementById("bg-audio");
+    const titleEl = document.getElementById("audio-title");
+
+    const url = (media.audioUrl || "").trim();
+    if (!url) {
+      audio.pause();
+      audio.removeAttribute("src");
+      currentSrc = "";
+      widget.classList.add("hidden");
+      return;
+    }
+
+    widget.classList.remove("hidden");
+    titleEl.textContent = (media.audioTitle || "").trim() || "Background Audio";
+
+    if (currentSrc !== url) {
+      currentSrc = url;
+      audio.src = url;
+      audio.load();
+    }
+  }
+
+  function tryAutoPlay() {
+    const audio = document.getElementById("bg-audio");
+    if (audio && audio.src) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  window.BioStudio.Player = {
+    initPlayer,
+    syncAudio,
+    tryAutoPlay
   };
-})(window.BioStudio);
+})();

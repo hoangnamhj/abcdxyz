@@ -1,787 +1,447 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>abc.xyz | Account Overview</title>
-
-  <!-- Google Fonts -->
+  <title>BioLinks Profile Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&family=Outfit:wght@400;600;700&family=Pixelify+Sans:wght@500;700&family=Playfair+Display:wght@600;700&family=Press+Start+2P&family=Rajdhani:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
-
-  <!-- Modular CSS -->
-  <link rel="stylesheet" href="/css/base.css" />
-  <link rel="stylesheet" href="/css/dashboard.css" />
-  <link rel="stylesheet" href="/css/card.css" />
-  <link rel="stylesheet" href="/css/effects.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/card.css" />
+  <link rel="stylesheet" href="./css/effects.css" />
+  <link rel="stylesheet" href="./css/editor.css" />
 </head>
-<body class="mode-dashboard">
-
-  <!-- =========================================================
-       VIEW 1: DASHBOARD HOME (/ & /account, /customize, /links, /badges)
-       ========================================================= -->
-  <div id="dashboard-shell" class="dashboard-shell">
-    <!-- Mobile Top Bar -->
-    <div class="mobile-dash-bar">
-      <button id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Menu">☰</button>
-      <div class="brand-lockup">
-        <span class="brand-icon-svg" id="mobile-brand-logo"></span>
-        <span class="brand-name-text" data-brand-label>abc.xyz</span>
-      </div>
-      <button id="btn-mobile-mypage" class="purple-pill-sm">My Page</button>
-    </div>
-
-    <!-- Left Sidebar -->
-    <aside id="dash-sidebar" class="dash-sidebar">
-      <div class="sidebar-top">
-        <div class="brand-row">
-          <div class="brand-lockup" id="brand-home-btn" style="cursor:pointer;">
-            <span class="brand-icon-svg" id="sidebar-brand-logo"></span>
-            <span class="brand-name-text" data-brand-label>abc.xyz</span>
-          </div>
-        </div>
-
-        <button id="btn-open-search" class="sidebar-search-btn" type="button">
-          <span class="search-left">
-            <svg viewBox="0 0 24 24" class="nav-svg"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-            <span>Search features...</span>
-          </span>
-          <kbd class="kbd-hint">Ctrl K</kbd>
-        </button>
-
-        <nav class="sidebar-nav">
-          <!-- Account Accordion -->
-          <div class="nav-group open" id="nav-group-account">
-            <button class="nav-item nav-parent active" data-nav-parent="account" type="button">
-              <span class="nav-item-left">
-                <svg viewBox="0 0 24 24" class="nav-svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                <span>Account</span>
-              </span>
-              <svg viewBox="0 0 24 24" class="chevron-svg"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-            </button>
-            <div class="nav-sublist">
-              <button class="nav-subitem active" data-view="overview" type="button">Overview</button>
-              <button class="nav-subitem" data-view="analytics" type="button">Analytics</button>
-              <button class="nav-subitem" data-view="badges" type="button">Badges</button>
-              <button class="nav-subitem" data-view="settings" type="button">Settings</button>
-            </div>
-          </div>
-
-          <button class="nav-item" data-view="customize" type="button">
-            <span class="nav-item-left">
-              <svg viewBox="0 0 24 24" class="nav-svg"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
-              <span>Customize</span>
-            </span>
-          </button>
-
-          <button class="nav-item" data-view="links" type="button">
-            <span class="nav-item-left">
-              <svg viewBox="0 0 24 24" class="nav-svg"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
-              <span>Links</span>
-            </span>
-          </button>
-
-          <button class="nav-item" data-view="premium" type="button">
-            <span class="nav-item-left">
-              <svg viewBox="0 0 24 24" class="nav-svg"><path d="M19 3H5L2 9l10 12L22 9l-3-6zM9.62 8l1.5-3h1.76l1.5 3H9.62zM11 10v6.68L5.44 10H11zm2 0h5.56L13 16.68V10z"/></svg>
-              <span>Premium</span>
-            </span>
-          </button>
-
-          <button class="nav-item" data-view="imagehost" type="button">
-            <span class="nav-item-left">
-              <svg viewBox="0 0 24 24" class="nav-svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
-              <span>Image Host</span>
-            </span>
-          </button>
-
-          <button class="nav-item" data-view="templates" type="button">
-            <span class="nav-item-left">
-              <svg viewBox="0 0 24 24" class="nav-svg"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h5v5H7zm7 0h3v2h-3zm0 3h3v2h-3zM7 14h10v3H7z"/></svg>
-              <span>Templates</span>
-            </span>
-          </button>
-        </nav>
-      </div>
-
-      <!-- Bottom Support + My Page + User Footer -->
-      <div class="sidebar-bottom">
-        <div class="sidebar-support-box">
-          <p class="support-label">Have a question or need support?</p>
-          <button id="btn-help-center" class="help-center-btn" type="button">
-            <svg viewBox="0 0 24 24" class="btn-svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
-            <span>Help Center</span>
-          </button>
-
-          <p class="support-label" style="margin-top: 12px;">Check out your page</p>
-          <button id="btn-my-page" class="my-page-btn" type="button">
-            <svg viewBox="0 0 24 24" class="btn-svg"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-            <span>My Page</span>
-          </button>
-        </div>
-
-        <button id="btn-share-profile" class="share-profile-btn" type="button">
-          <svg viewBox="0 0 24 24" class="btn-svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-          <span>Share Your Profile</span>
-        </button>
-
-        <div id="btn-user-switcher" class="sidebar-user-card" title="Switch active profile / alias">
-          <img id="sidebar-user-avatar" class="sidebar-user-avatar" alt="User" />
-          <div class="sidebar-user-meta">
-            <div id="sidebar-username" class="sidebar-username">namprohaha</div>
-            <div id="sidebar-uid" class="sidebar-uid">UID 2,574,454</div>
-          </div>
-          <span class="sidebar-dots">•••</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Dashboard Content Canvas -->
-    <main class="dash-main">
-      <!-- ==================== 1. OVERVIEW ==================== -->
-      <section id="view-overview" class="dash-view active">
-        <div class="view-header-row">
-          <h1 class="dash-h1">Account Overview</h1>
-          <div class="active-profile-pill">
-            <span>Active Page:</span>
-            <select id="dash-profile-switcher"></select>
-            <button id="btn-quick-new-profile" class="purple-pill-sm" type="button">+ New Page</button>
-          </div>
-        </div>
-
-        <!-- 4 Top KPI Cards -->
-        <div class="kpi-grid">
-          <div class="kpi-card purple-tint" data-action="change-username">
-            <div class="kpi-top">
-              <span class="kpi-label">Username</span>
-              <svg viewBox="0 0 24 24" class="kpi-icon"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
-            </div>
-            <div id="kpi-username" class="kpi-value">namprohaha</div>
-            <div class="kpi-sub">Change available now</div>
-          </div>
-
-          <div class="kpi-card purple-tint" data-action="manage-aliases">
-            <div class="kpi-top">
-              <span class="kpi-label">Alias</span>
-              <svg viewBox="0 0 24 24" class="kpi-icon"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-            </div>
-            <div id="kpi-alias-count" class="kpi-value">1 alias used</div>
-            <div id="kpi-alias-sub" class="kpi-sub">Create unlimited profile pages</div>
-          </div>
-
-          <div class="kpi-card purple-tint">
-            <div class="kpi-top">
-              <span class="kpi-label">UID</span>
-              <span class="kpi-hash">#</span>
-            </div>
-            <div id="kpi-uid" class="kpi-value">2,574,454</div>
-            <div class="kpi-sub">Joined after 100% of all users</div>
-          </div>
-
-          <div class="kpi-card purple-tint" data-nav="analytics">
-            <div class="kpi-top">
-              <span class="kpi-label">Profile Views</span>
-              <svg viewBox="0 0 24 24" class="kpi-icon"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-            </div>
-            <div id="kpi-views" class="kpi-value">0</div>
-            <div id="kpi-views-sub" class="kpi-sub">+0 views since last 7 days</div>
-          </div>
-        </div>
-
-        <!-- Account Statistics Split Section -->
-        <h2 class="dash-h2">Account Statistics</h2>
-        <div class="stats-split-grid">
-          <!-- Left: Profile Completion -->
-          <div class="dash-card">
-            <div class="card-header-flex">
-              <h3 class="dash-h3">Profile Completion</h3>
-              <span id="completion-pct-label" class="muted-text">0% completed</span>
-            </div>
-
-            <div class="progress-track">
-              <div id="completion-bar-fill" class="progress-fill" style="width: 0%;"></div>
-            </div>
-
-            <div id="completion-alert" class="alert-banner">
-              <span class="alert-icon">!</span>
-              <div>
-                <div class="alert-title">Your profile isn't complete yet!</div>
-                <div class="alert-desc">Complete your profile to make it more discoverable and appealing.</div>
-              </div>
-            </div>
-
-            <div class="checklist-pills">
-              <button class="check-pill" id="chk-avatar" data-nav="customize" type="button">
-                <span>Upload An Avatar</span>
-                <span class="pill-arrow">›</span>
-              </button>
-              <button class="check-pill" id="chk-bio" data-nav="customize" type="button">
-                <span>Add A Description</span>
-                <span class="pill-arrow">›</span>
-              </button>
-              <button class="check-pill" id="chk-discord" data-nav="customize" type="button">
-                <span>Link Discord Account</span>
-                <span class="pill-arrow">›</span>
-              </button>
-              <button class="check-pill" id="chk-socials" data-nav="links" type="button">
-                <span>Add Socials</span>
-                <span class="pill-arrow">›</span>
-              </button>
-              <button class="check-pill" id="chk-views" data-action="open-my-page" type="button">
-                <span>Reach 10 profile views</span>
-                <span class="pill-arrow">›</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right: Manage your account -->
-          <div class="dash-card">
-            <h3 class="dash-h3">Manage your account</h3>
-            <p class="muted-text" style="margin-bottom: 14px;">Change your email, username and more.</p>
-
-            <div class="manage-btn-stack">
-              <button class="manage-row-btn" data-action="change-username" type="button">
-                <span>✎ Change Username</span>
-              </button>
-              <button class="manage-row-btn" data-action="change-displayname" type="button">
-                <span>🖥 Change Display Name</span>
-              </button>
-              <button class="manage-row-btn" data-action="manage-aliases" type="button">
-                <span>🔗 Manage Aliases (Create Profile Pages)</span>
-              </button>
-              <button class="manage-row-btn" data-nav="settings" type="button">
-                <span>⚙ Account Settings</span>
-              </button>
-            </div>
-
-            <h3 class="dash-h3" style="margin-top: 18px;">Connections</h3>
-            <p class="muted-text" style="margin-bottom: 10px;">Connect your Discord or Google account.</p>
-
-            <div class="connections-stack">
-              <button id="btn-overview-connect-discord" class="discord-connect-btn" type="button">
-                <span>🎮 Connect Discord</span>
-              </button>
-              <div class="google-linked-row">
-                <span><strong>G</strong> Google linked</span>
-                <button class="mini-gear-btn" data-nav="settings" type="button">⚙</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Account Analytics Preview -->
-        <div class="section-title-row">
-          <h2 class="dash-h2" style="margin:0;">Account Analytics</h2>
-          <button class="purple-badge-btn" data-nav="analytics" type="button">View More</button>
-        </div>
-
-        <div class="analytics-preview-grid">
-          <div class="dash-card chart-card">
-            <div class="chart-card-title">Visitor Devices in the last 7 days</div>
-            <div id="overview-devices-chart" class="mini-chart-body"></div>
-          </div>
-          <div class="dash-card chart-card">
-            <div class="chart-card-title">Profile Views in the last 7 days</div>
-            <div id="overview-views-chart" class="mini-chart-body"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 2. ANALYTICS ==================== -->
-      <section id="view-analytics" class="dash-view">
-        <div class="view-header-row">
-          <h1 class="dash-h1">Account Analytics</h1>
-          <button id="btn-simulate-visit" class="purple-pill-sm" type="button">+ Test Visit (+1 View)</button>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Total Profile Views</div>
-            <div id="ana-total-views" class="kpi-value">0</div>
-            <div class="kpi-sub">All-time visits on /<span data-cur-slug>namprohaha</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Likes</div>
-            <div id="ana-total-likes" class="kpi-value">0</div>
-            <div class="kpi-sub">Hearts clicked on profile card</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Active Social Links</div>
-            <div id="ana-total-links" class="kpi-value">2</div>
-            <div class="kpi-sub">Displayed on public bio card</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Equipped Badges</div>
-            <div id="ana-total-badges" class="kpi-value">1</div>
-            <div class="kpi-sub">Shown on profile header</div>
-          </div>
-        </div>
-
-        <div class="analytics-preview-grid" style="margin-top: 18px;">
-          <div class="dash-card">
-            <h3 class="dash-h3" style="margin-bottom: 12px;">7-Day Profile Views</h3>
-            <div id="full-views-chart" class="full-chart-box"></div>
-          </div>
-          <div class="dash-card">
-            <h3 class="dash-h3" style="margin-bottom: 12px;">Device Breakdown</h3>
-            <div id="full-devices-chart" class="full-chart-box"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3. BADGES ==================== -->
-      <section id="view-badges" class="dash-view">
-        <div class="view-header-row">
-          <h1 class="dash-h1">All Badges <span class="muted-text" style="font-size:16px;">▾</span></h1>
-          <span class="muted-text">Click any badge to equip/unequip on your profile card</span>
-        </div>
-
-        <div id="badges-grid" class="badges-grid"></div>
-
-        <div class="custom-badges-section">
-          <div class="custom-badges-header">
-            <h2 class="dash-h2" style="margin:0;">Custom Badges</h2>
-            <span class="new-pill">✨ New</span>
-          </div>
-          <p class="muted-text" style="margin: 6px 0 14px;">
-            Custom badges allow you to create your own badges with a custom icon and name.
-          </p>
-          <div class="custom-badge-creator">
-            <input id="inp-custom-badge-icon" type="text" maxlength="4" placeholder="Icon (e.g. ⚡ or ?)" style="max-width:130px;" />
-            <input id="inp-custom-badge-name" type="text" maxlength="24" placeholder="Badge name (e.g. Founder)" />
-            <button id="btn-create-custom-badge" class="purple-solid-btn" type="button">Create & Equip Badge</button>
-          </div>
-          <div id="custom-badges-list" class="custom-badges-list"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 4. ACCOUNT SETTINGS ==================== -->
-      <section id="view-settings" class="dash-view">
-        <h1 class="dash-h1" style="text-align:center; margin-bottom: 24px;">Account Settings</h1>
-
-        <div class="settings-centered-col">
-          <h3 class="dash-h3">General Information</h3>
-          <div class="dash-card settings-card">
-            <div class="form-group">
-              <label>Username</label>
-              <div class="icon-input-wrap">
-                <span>✎</span>
-                <input id="set-username" type="text" placeholder="namprohaha" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Display Name</label>
-              <div class="icon-input-wrap">
-                <span>🖥</span>
-                <input id="set-displayname" type="text" placeholder="tien!" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Alias <span class="help-dot" title="Create multiple profile URLs like /tien and /namprohaha">?</span></label>
-              <button id="btn-open-alias-manager" class="dark-action-bar" type="button">
-                <span>👥 Open Alias Manager</span>
-              </button>
-            </div>
-
-            <div class="form-group">
-              <label>Email</label>
-              <div class="icon-input-wrap">
-                <span>✉</span>
-                <input id="set-email" type="password" value="namprohaha@abc.xyz" />
-                <button id="btn-toggle-email" class="eye-btn" type="button">👁</button>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="dash-h3" style="margin-top: 22px;">Language Settings</h3>
-          <div class="dash-card settings-card">
-            <label class="muted-text" style="display:block; margin-bottom:8px;">Choose the language you want to use on abc.xyz.</label>
-            <select id="set-language" class="dark-select">
-              <option value="en">🇺🇸 English (US)</option>
-              <option value="vi">🇻🇳 Tiếng Việt (VN)</option>
-            </select>
-          </div>
-
-          <h3 class="dash-h3" style="margin-top: 22px;">Discord Settings</h3>
-          <div class="dash-card settings-card">
-            <label class="muted-text" style="display:block; margin-bottom:8px;">Sync your live Discord status & avatar via Lanyard or customize manually.</label>
-            <button id="btn-settings-discord" class="dark-action-bar" type="button">Configure Discord Presence</button>
-          </div>
-
-          <h3 class="dash-h3" style="margin-top: 22px;">Backup & Data</h3>
-          <div class="dash-card settings-card" style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button id="btn-export-json" class="dark-action-bar" style="flex:1;" type="button">⬇ Export JSON Backup</button>
-            <label class="dark-action-bar" style="flex:1; cursor:pointer; justify-content:center;">
-              ⬆ Import JSON Backup
-              <input id="input-import-json" type="file" accept=".json" hidden />
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 5. CUSTOMIZE ==================== -->
-      <section id="view-customize" class="dash-view">
-        <h2 class="dash-h2">Assets Uploader</h2>
-        <div class="assets-grid">
-          <div class="asset-box" id="asset-box-bg">
-            <span class="asset-title">Background</span>
-            <label class="asset-dropzone">
-              <span class="asset-icon">🖼</span>
-              <span id="asset-bg-status" class="asset-sub">Click to upload a file</span>
-              <input id="file-bg" type="file" accept="image/*,video/*" hidden />
-            </label>
-            <input id="inp-bg-url" class="asset-url-input" type="text" placeholder="Or paste image/video URL..." />
-          </div>
-
-          <div class="asset-box" id="asset-box-audio">
-            <span class="asset-title">Audio</span>
-            <button id="btn-open-audio-modal" class="asset-dropzone" type="button">
-              <span class="asset-icon">🎵</span>
-              <span id="asset-audio-status" class="asset-sub">Click to open audio manager</span>
-            </button>
-            <input id="inp-music-title-quick" class="asset-url-input" type="text" placeholder="Track title (e.g. 4...)" />
-          </div>
-
-          <div class="asset-box" id="asset-box-avatar">
-            <span class="asset-title">Profile Avatar</span>
-            <label class="asset-dropzone">
-              <span class="asset-icon">👤</span>
-              <span id="asset-avatar-status" class="asset-sub">Click to upload a file</span>
-              <input id="file-avatar" type="file" accept="image/*" hidden />
-            </label>
-            <input id="inp-avatar-url" class="asset-url-input" type="text" placeholder="Or paste avatar URL..." />
-          </div>
-
-          <div class="asset-box" id="asset-box-cursor">
-            <span class="asset-title">Custom Cursor</span>
-            <label class="asset-dropzone">
-              <span class="asset-icon">↖</span>
-              <span id="asset-cursor-status" class="asset-sub">Click to upload a file</span>
-              <input id="file-cursor" type="file" accept="image/*" hidden />
-            </label>
-            <button id="btn-clear-cursor" class="asset-url-input" style="cursor:pointer; text-align:center;" type="button">Reset Default Cursor</button>
-          </div>
-        </div>
-
-        <div class="promo-banner">
-          <span>Want exclusive features? All visual & audio studio features are unlocked on your account <strong>💎 Premium</strong></span>
-        </div>
-
-        <h2 class="dash-h2">General Customization</h2>
-        <div class="dash-card general-custom-grid">
-          <div class="form-group">
-            <label>Description</label>
-            <div class="icon-input-wrap">
-              <span>A</span>
-              <input id="cust-bio" type="text" placeholder="this is my description" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Profile Widget <span class="new-pill">New</span></label>
-            <button id="btn-open-discord-modal" class="widget-select-btn" type="button">
-              <span id="cust-discord-label">🎮 Discord Presence (hw5u)</span>
-              <span>⚙</span>
-            </button>
-          </div>
-
-          <div class="form-group">
-            <label>Profile Opacity (<span id="val-opacity">62</span>%)</label>
-            <input id="cust-opacity" class="purple-slider" type="range" min="10" max="95" value="62" />
-          </div>
-
-          <div class="form-group">
-            <label>Profile Blur (<span id="val-blur">18</span>px)</label>
-            <input id="cust-blur" class="purple-slider" type="range" min="0" max="60" value="18" />
-          </div>
-
-          <div class="form-group">
-            <label>Background Effects</label>
-            <select id="cust-bg-effect" class="dark-select"></select>
-          </div>
-
-          <div class="form-group">
-            <label>Username & Avatar Effects</label>
-            <button id="btn-open-effects-modal" class="dark-action-bar" type="button">
-              <span>✨ Username & Frame Effects</span>
-            </button>
-          </div>
-
-          <div class="form-group">
-            <label>Location</label>
-            <div class="icon-input-wrap">
-              <span>📍</span>
-              <input id="cust-location" type="text" placeholder="My Location (e.g. HCM)" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Glow Settings <span class="help-dot" title="Toggle neon text/icon glow on your profile card">?</span></label>
-            <div class="glow-toggle-row">
-              <button id="toggle-glow-username" class="glow-pill active" type="button">☀ Username</button>
-              <button id="toggle-glow-socials" class="glow-pill active" type="button">☀ Socials</button>
-              <button id="toggle-glow-badges" class="glow-pill active" type="button">☀ Badges</button>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="dash-h2" style="margin-top: 22px;">Color Customization</h2>
-        <div class="dash-card color-custom-grid">
-          <div class="form-group">
-            <label>Accent Color</label>
-            <div class="color-picker-row">
-              <input id="col-accent" type="color" value="#1b1b1b" />
-              <span id="hex-accent">#1b1b1b</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Text Color</label>
-            <div class="color-picker-row">
-              <input id="col-text" type="color" value="#ffffff" />
-              <span id="hex-text">#ffffff</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Background Color</label>
-            <div class="color-picker-row">
-              <input id="col-bg" type="color" value="#080808" />
-              <span id="hex-bg">#080808</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Icon Color</label>
-            <div class="color-picker-row">
-              <input id="col-icon" type="color" value="#ffffff" />
-              <span id="hex-icon">#ffffff</span>
-            </div>
-          </div>
-
-          <div class="form-group" style="grid-column: 1 / -1;">
-            <button id="btn-toggle-gradient" class="crimson-wide-btn" type="button">Enable Profile Gradient</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 6. LINKS ==================== -->
-      <section id="view-links" class="dash-view">
-        <div class="dash-card links-picker-card">
-          <h2 class="dash-h2" style="margin-bottom: 4px;">🔗 Link your social media profiles.</h2>
-          <p class="muted-text" style="margin-bottom: 18px;">Pick a social media to add to your profile.</p>
-
-          <div id="social-picker-grid" class="social-picker-grid"></div>
-        </div>
-
-        <div class="dash-card" style="margin-top: 18px;">
-          <h3 class="dash-h3" style="margin-bottom: 12px;">Active Links on /<span data-cur-slug>namprohaha</span></h3>
-          <div id="active-links-list" class="active-links-list"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 7. PREMIUM ==================== -->
-      <section id="view-premium" class="dash-view">
-        <h1 class="dash-h1">Premium Studio Perks</h1>
-        <p class="muted-text" style="margin-bottom: 18px;">All visual, font, audio, custom badge, and multi-alias features are active for your repository.</p>
-        <div class="kpi-grid">
-          <div class="kpi-card purple-tint">
-            <div class="kpi-value" style="font-size:18px;">⚡ Electric & RGB Frames</div>
-            <div class="kpi-sub">Animated SVG lightning rings, fire rings & neon pulse borders</div>
-          </div>
-          <div class="kpi-card purple-tint">
-            <div class="kpi-value" style="font-size:18px;">🎵 Custom Audio & Video BG</div>
-            <div class="kpi-sub">Upload MP3/WAV tracks & animated MP4/WebM backgrounds</div>
-          </div>
-          <div class="kpi-card purple-tint">
-            <div class="kpi-value" style="font-size:18px;">🏷 Unlimited Profile Aliases</div>
-            <div class="kpi-sub">Host /namprohaha, /tien, and unlimited custom slugs on Vercel</div>
-          </div>
-          <div class="kpi-card purple-tint">
-            <div class="kpi-value" style="font-size:18px;">✨ Custom Badges & Cursors</div>
-            <div class="kpi-sub">Design custom profile badges and custom pointer cursors</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 8. IMAGE HOST ==================== -->
-      <section id="view-imagehost" class="dash-view">
-        <h1 class="dash-h1">Image & Media Host</h1>
-        <p class="muted-text" style="margin-bottom: 16px;">Upload images from your device to generate instant Data-URLs or apply directly to your Avatar / Background.</p>
-        <div class="dash-card">
-          <label class="asset-dropzone" style="min-height: 150px;">
-            <span class="asset-icon" style="font-size: 28px;">☁</span>
-            <span class="asset-sub">Click to select an image file (PNG, JPG, GIF, WEBP)</span>
-            <input id="file-image-host" type="file" accept="image/*" hidden />
-          </label>
-          <div id="image-host-result" class="hidden" style="margin-top: 14px;">
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-              <img id="image-host-preview" style="width:72px; height:72px; border-radius:12px; object-fit:cover; border:1px solid #2b2b33;" alt="Hosted" />
-              <div style="flex:1; min-width:200px;">
-                <input id="image-host-url-out" class="asset-url-input" type="text" readonly />
-                <div style="display:flex; gap:8px; margin-top:8px;">
-                  <button id="btn-copy-hosted-url" class="purple-pill-sm" type="button">Copy URL</button>
-                  <button id="btn-use-hosted-avatar" class="purple-pill-sm" type="button">Set as Avatar</button>
-                  <button id="btn-use-hosted-bg" class="purple-pill-sm" type="button">Set as Background</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 9. TEMPLATES ==================== -->
-      <section id="view-templates" class="dash-view">
-        <h1 class="dash-h1">Profile Templates</h1>
-        <p class="muted-text" style="margin-bottom: 18px;">Apply a ready-made aesthetic to your active profile page in 1 click.</p>
-        <div id="templates-grid" class="templates-grid"></div>
-      </section>
-    </main>
+<body>
+  <!-- Background Layer -->
+  <div id="bg-layer" class="bg-layer">
+    <img id="bg-image" class="bg-media hidden" alt="" />
+    <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
+    <div id="bg-overlay" class="bg-overlay"></div>
   </div>
 
-  <!-- =========================================================
-       VIEW 2: PUBLIC PROFILE PAGE (/<username> e.g. /tien, /namprohaha)
-       ========================================================= -->
-  <div id="public-profile-shell" class="public-profile-shell hidden">
-    <!-- Atmospheric Background Image / Video -->
-    <div id="bg-layer" class="bg-layer">
-      <img id="bg-image" class="bg-media" alt="Background" />
-      <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
-      <div id="bg-dim" class="bg-dim"></div>
+  <!-- Ambient Particle Canvas -->
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <!-- Custom Cursor Follower -->
+  <div id="cursor-orb" class="cursor-orb hidden"></div>
+
+  <!-- Click-to-Enter Splash Overlay -->
+  <div id="enter-overlay" class="enter-overlay hidden">
+    <div class="enter-content">
+      <span id="enter-text" class="enter-text">click to enter...</span>
     </div>
+  </div>
 
-    <!-- Animated Weather / Particle Canvas -->
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- Discreet Floating Navigation Back to Dashboard -->
-    <div class="public-floating-controls">
-      <button id="btn-back-dashboard" class="public-pill-btn" type="button">← Dashboard</button>
-      <button id="btn-public-customize" class="public-pill-btn" type="button">✎ Customize</button>
+  <!-- Top Floating Toolbar -->
+  <header id="studio-topbar" class="studio-topbar">
+    <div class="topbar-left">
+      <span id="preview-url-pill" class="url-pill">abc.xyz/username</span>
     </div>
+    <div class="topbar-right">
+      <button id="btn-toggle-view" class="topbar-btn" title="Chế độ xem khách (ẩn thanh công cụ)">
+        <span class="btn-dot"></span>
+        <span id="view-mode-label">Preview Mode</span>
+      </button>
+      <button id="btn-toggle-editor" class="topbar-btn primary" title="Mở trình chỉnh sửa (Phím E)">
+        Studio Editor
+      </button>
+    </div>
+  </header>
 
-    <!-- Centered Glassmorphic Profile Stack (Matching Reference Card) -->
-    <main class="preview-stage">
-      <div id="profile-stack" class="profile-stack">
-        <article id="main-card" class="glass-card main-card">
-          <div class="card-shimmer"></div>
+  <!-- Floating Return Button when in Clean Public View -->
+  <button id="btn-exit-public" class="exit-public-btn hidden" title="Quay lại Studio">
+    ✎ Edit
+  </button>
 
-          <!-- Top Row: Avatar + Name + Bio + Socials -->
-          <div class="profile-header">
-            <div id="avatar-wrapper" class="avatar-wrapper effect-electric-blue">
-              <svg class="electric-svg" viewBox="0 0 140 140" aria-hidden="true">
-                <path class="electric-path p1" d="M70,8 C85,6 96,15 109,21 C122,27 132,41 133,56 C134,71 130,85 123,98 C116,111 103,125 88,130 C73,135 56,133 42,126 C28,119 16,106 11,91 C6,76 8,58 15,44 C22,30 35,17 49,12 C56,9 63,9 70,8 Z" />
-                <path class="electric-path p2" d="M70,6 C88,8 101,13 113,24 C125,35 134,50 134,67 C134,84 127,99 116,111 C105,123 90,132 73,133 C56,134 40,127 27,116 C14,105 7,89 7,72 C7,55 14,38 26,26 C38,14 53,5 70,6 Z" />
-              </svg>
-              <div class="avatar-ring-css"></div>
-              <img id="preview-avatar" class="avatar-img" alt="Avatar" />
-              <div id="preview-badge" class="avatar-badge">?</div>
-            </div>
+  <!-- Main Stage -->
+  <main id="stage" class="stage">
+    <section id="profile-card" class="profile-card" data-tilt="true">
+      <!-- Top Meta Row (Views + Badges) -->
+      <div id="card-meta-row" class="card-meta-row hidden">
+        <div id="views-pill" class="views-pill hidden" title="Lượt xem trang">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span id="views-count">0</span>
+        </div>
+        <div id="badges-list" class="badges-list"></div>
+      </div>
 
-            <div class="profile-identity">
-              <div class="name-and-badges">
-                <h1 id="preview-name" class="profile-name effect-glow">tien!</h1>
-                <div id="preview-equipped-badges" class="equipped-badges-pill"></div>
-              </div>
-              <p id="preview-bio" class="profile-bio">nice.</p>
-              <div id="preview-socials" class="social-row"></div>
-            </div>
-          </div>
-
-          <!-- Embedded Discord Presence Box -->
-          <div id="discord-box" class="discord-box">
-            <div class="discord-avatar-wrap">
-              <img id="discord-avatar" class="discord-avatar" alt="Discord Avatar" />
-              <span id="discord-status-dot" class="discord-status-dot status-idle"></span>
-            </div>
-            <div class="discord-info">
-              <div class="discord-top-line">
-                <span id="discord-username" class="discord-username">hw5u</span>
-                <span id="discord-live-pill" class="discord-live-pill hidden">LIVE</span>
-              </div>
-              <p id="discord-activity" class="discord-activity">last seen 12 hours ago</p>
-              <a id="discord-btn" class="discord-view-btn" href="#" target="_blank" rel="noopener noreferrer">View Profile</a>
-            </div>
-          </div>
-
-          <!-- Bottom Stats Bar -->
-          <footer class="stats-bar">
-            <button id="btn-like" class="stat-item stat-like" type="button" title="Like">
-              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span id="preview-likes">0</span>
-            </button>
-            <span class="stat-sep">|</span>
-            <div class="stat-item" title="Profile Views">
-              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-              <span id="preview-views">2</span>
-            </div>
-            <span class="stat-sep">|</span>
-            <div class="stat-item" title="Location">
-              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              <span id="preview-location">HCM</span>
-            </div>
-          </footer>
-        </article>
-
-        <!-- Bottom Music Player Glass Card -->
-        <article id="music-card" class="glass-card music-card">
-          <div class="music-cover" id="music-cover">
-            <img id="music-cover-img" class="hidden" alt="Cover" />
-            <svg id="music-default-icon" viewBox="0 0 24 24" class="music-note-svg">
-              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div id="avatar-wrapper" class="avatar-wrapper">
+          <img id="profile-avatar" class="profile-avatar hidden" alt="Avatar" />
+          <div id="avatar-placeholder" class="avatar-placeholder">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </div>
+          <span id="avatar-status-dot" class="avatar-status-dot hidden"></span>
+        </div>
 
-          <div class="music-body">
-            <div class="music-title-row">
-              <span id="music-title" class="music-title">4...</span>
-              <span id="music-badge" class="music-badge">RAIN</span>
-            </div>
-
-            <div class="music-controls-row">
-              <span id="music-current" class="music-time">0:03</span>
-              <input id="music-seek" class="music-seek" type="range" min="0" max="180" value="3" />
-              <span id="music-duration" class="music-time">3:00</span>
-
-              <div class="music-btns">
-                <button id="btn-prev-track" class="m-btn" title="Previous">
-                  <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-                </button>
-                <button id="btn-play-pause" class="m-btn play-circle" title="Play / Pause">
-                  <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <svg id="icon-pause" class="hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                </button>
-                <button id="btn-next-track" class="m-btn" title="Next">
-                  <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-          <audio id="audio-element" preload="metadata"></audio>
-        </article>
+        <div class="profile-identity">
+          <h1 id="profile-name" class="profile-name is-placeholder">Your Name</h1>
+          <p id="profile-location" class="profile-location hidden"></p>
+        </div>
       </div>
-    </main>
-  </div>
 
-  <!-- =========================================================
-       MODALS (Alias Manager, Discord Presence, Effects, Audio, Link Add, Search)
-       ========================================================= -->
-  <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div class="modal-box" id="modal-content"></div>
-  </div>
+      <!-- Bio Section -->
+      <p id="profile-bio" class="profile-bio hidden"></p>
 
-  <div id="toast" class="toast">Copied!</div>
+      <!-- Discord Presence Widget -->
+      <div id="discord-box" class="discord-box hidden">
+        <div class="discord-avatar-wrap">
+          <img id="discord-avatar" class="discord-avatar" alt="Discord Avatar" />
+          <span id="discord-status-badge" class="discord-status-badge offline"></span>
+        </div>
+        <div class="discord-info">
+          <div class="discord-top">
+            <span id="discord-username" class="discord-username">Discord User</span>
+            <span id="discord-tag" class="discord-tag">Lanyard</span>
+          </div>
+          <p id="discord-activity" class="discord-activity">Đang đồng bộ trạng thái...</p>
+        </div>
+      </div>
 
-  <!-- Modular JS -->
-  <script src="/js/config.js"></script>
-  <script src="/js/storage.js"></script>
-  <script src="/js/effects.js"></script>
-  <script src="/js/discord.js"></script>
-  <script src="/js/player.js"></script>
-  <script src="/js/profileRenderer.js"></script>
-  <script src="/js/dashboard.js"></script>
-  <script src="/js/app.js"></script>
+      <!-- Social Icon Row -->
+      <div id="socials-row" class="socials-row hidden"></div>
+
+      <!-- Featured Link Buttons -->
+      <div id="links-stack" class="links-stack hidden"></div>
+
+      <!-- Embedded Audio Player -->
+      <div id="audio-widget" class="audio-widget hidden">
+        <button id="audio-play-btn" class="audio-play-btn" aria-label="Play or Pause">
+          <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        <div class="audio-meta">
+          <span id="audio-title" class="audio-title">Ambient Track</span>
+          <div class="audio-progress-wrap" id="audio-progress-wrap">
+            <div id="audio-progress-bar" class="audio-progress-bar"></div>
+          </div>
+        </div>
+        <div class="audio-volume-wrap">
+          <button id="audio-mute-btn" class="audio-mute-btn" aria-label="Mute">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <input id="audio-volume" type="range" min="0" max="1" step="0.02" value="0.5" />
+        </div>
+        <audio id="bg-audio" loop preload="metadata"></audio>
+      </div>
+    </section>
+  </main>
+
+  <!-- Studio Editor Drawer -->
+  <aside id="editor-drawer" class="editor-drawer hidden" aria-label="Profile Studio Editor">
+    <div class="editor-header">
+      <div class="editor-title-group">
+        <h2>Profile Studio</h2>
+        <span class="editor-badge">All Unlocked</span>
+      </div>
+      <button id="btn-close-editor" class="icon-close-btn" title="Đóng trình chỉnh sửa">✕</button>
+    </div>
+
+    <!-- Profile Selector Bar -->
+    <div class="profile-switcher">
+      <select id="profile-select" aria-label="Chọn profile"></select>
+      <button id="btn-new-profile" class="mini-btn" title="Tạo profile trống mới">+ Mới</button>
+      <button id="btn-dup-profile" class="mini-btn" title="Nhân bản profile hiện tại">Nhân bản</button>
+      <button id="btn-del-profile" class="mini-btn danger" title="Xóa profile này">Xóa</button>
+    </div>
+
+    <!-- Editor Tabs -->
+    <nav class="editor-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-identity">Hồ sơ</button>
+      <button class="tab-btn" data-tab="tab-links">Liên kết</button>
+      <button class="tab-btn" data-tab="tab-media">Nền & Nhạc</button>
+      <button class="tab-btn" data-tab="tab-style">Giao diện</button>
+      <button class="tab-btn" data-tab="tab-export">Lưu & Xuất</button>
+    </nav>
+
+    <div class="editor-body">
+      <!-- TAB 1: IDENTITY & DISCORD -->
+      <div id="tab-identity" class="tab-panel active">
+        <div class="field-group">
+          <label>Đường dẫn hiển thị (Slug)</label>
+          <div class="input-prefix-wrap">
+            <span>abc.xyz/</span>
+            <input id="inp-slug" type="text" placeholder="username" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Tên hiển thị</label>
+          <input id="inp-name" type="text" placeholder="Để trống nếu chưa đặt tên..." />
+        </div>
+
+        <div class="field-group">
+          <label>Tiểu sử (Bio)</label>
+          <textarea id="inp-bio" rows="2" placeholder="Nhập giới thiệu ngắn..."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Vị trí (tùy chọn)</label>
+            <input id="inp-location" type="text" placeholder="VD: Ho Chi Minh City" />
+          </div>
+          <div class="field-group">
+            <label>Lượt xem hiển thị</label>
+            <input id="inp-views" type="number" min="0" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="field-group inline-check">
+          <input id="inp-show-views" type="checkbox" />
+          <label for="inp-show-views">Hiển thị bộ đếm lượt xem trên thẻ</label>
+        </div>
+
+        <div class="field-group">
+          <label>Avatar (URL ảnh hoặc tải file lên)</label>
+          <div class="file-url-row">
+            <input id="inp-avatar" type="text" placeholder="https://..." />
+            <label class="upload-pill">
+              Tải ảnh
+              <input id="file-avatar" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Huy hiệu (Badges)</h3>
+        <div id="badge-picker" class="badge-picker"></div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Trạng thái Discord (Lanyard API)</h3>
+        <div class="field-group inline-check">
+          <input id="inp-discord-enabled" type="checkbox" />
+          <label for="inp-discord-enabled">Bật khung hiển thị Discord</label>
+        </div>
+        <div class="field-group">
+          <label>Discord User ID (17–19 chữ số)</label>
+          <input id="inp-discord-id" type="text" placeholder="VD: 123456789012345678" />
+          <small class="hint">Tài khoản cần tham gia Discord của Lanyard để đồng bộ trạng thái live.</small>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Tên dự phòng (nếu offline API)</label>
+            <input id="inp-discord-name" type="text" placeholder="Để trống nếu không cần" />
+          </div>
+          <div class="field-group">
+            <label>Dòng trạng thái phụ</label>
+            <input id="inp-discord-status" type="text" placeholder="Tùy chọn..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SOCIALS & LINKS -->
+      <div id="tab-links" class="tab-panel">
+        <h3 class="section-subtitle">Icon mạng xã hội</h3>
+        <p class="hint">Mặc định để trống. Chọn nền tảng và nhập username hoặc link đầy đủ để thêm.</p>
+        <div class="add-social-bar">
+          <select id="sel-social-platform"></select>
+          <input id="inp-social-value" type="text" placeholder="Username hoặc URL..." />
+          <button id="btn-add-social" class="mini-btn primary">Thêm</button>
+        </div>
+        <div id="editor-socials-list" class="repeater-list"></div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Nút liên kết nổi bật (Link Buttons)</h3>
+        <div class="add-link-box">
+          <input id="inp-link-title" type="text" placeholder="Tiêu đề nút (VD: Portfolio, Shop...)" />
+          <input id="inp-link-subtitle" type="text" placeholder="Mô tả ngắn (tùy chọn)" />
+          <div class="add-social-bar">
+            <input id="inp-link-url" type="text" placeholder="https://..." />
+            <button id="btn-add-link" class="mini-btn primary">Thêm nút</button>
+          </div>
+        </div>
+        <div id="editor-links-list" class="repeater-list"></div>
+      </div>
+
+      <!-- TAB 3: BACKGROUND & AUDIO -->
+      <div id="tab-media" class="tab-panel">
+        <h3 class="section-subtitle">Hình nền / Video nền</h3>
+        <div class="field-group">
+          <label>Loại nền</label>
+          <select id="inp-bg-type">
+            <option value="none">Màu tối mặc định (Không ảnh/video)</option>
+            <option value="image">Ảnh tĩnh / GIF (URL hoặc tải lên)</option>
+            <option value="video">Video lặp nền (MP4 / WebM URL)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>URL Hình nền / Video nền</label>
+          <div class="file-url-row">
+            <input id="inp-bg-url" type="text" placeholder="https://... (.jpg, .png, .gif, .mp4)" />
+            <label class="upload-pill">
+              Tải ảnh
+              <input id="file-bg" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Độ tối phủ nền: <span id="val-bg-dim">55%</span></label>
+            <input id="inp-bg-dim" type="range" min="0" max="95" value="55" />
+          </div>
+          <div class="field-group">
+            <label>Độ mờ nền: <span id="val-bg-blur">0px</span></label>
+            <input id="inp-bg-blur" type="range" min="0" max="24" value="0" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Nhạc nền & Màn hình Click-to-Enter</h3>
+        <div class="field-group">
+          <label>Link file nhạc (MP3 / OGG / WAV) hoặc tải từ máy</label>
+          <div class="file-url-row">
+            <input id="inp-audio-url" type="text" placeholder="https://.../song.mp3" />
+            <label class="upload-pill">
+              Tải nhạc
+              <input id="file-audio" type="file" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Tên bài hát hiển thị</label>
+          <input id="inp-audio-title" type="text" placeholder="VD: midnight drift" />
+        </div>
+
+        <div class="field-group inline-check">
+          <input id="inp-enter-enabled" type="checkbox" />
+          <label for="inp-enter-enabled">Bật màn hình chờ "Click to Enter" trước khi vào profile</label>
+        </div>
+        <div class="field-group">
+          <label>Chữ trên màn hình chờ</label>
+          <input id="inp-enter-text" type="text" placeholder="click to enter..." />
+        </div>
+      </div>
+
+      <!-- TAB 4: VISUAL STYLE & EFFECTS -->
+      <div id="tab-style" class="tab-panel">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Màu chủ đạo (Accent)</label>
+            <input id="inp-accent" type="color" value="#ffffff" />
+          </div>
+          <div class="field-group">
+            <label>Màu nền thẻ (Card)</label>
+            <input id="inp-card-bg" type="color" value="#0d0f14" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Độ đục thẻ: <span id="val-card-opacity">62%</span></label>
+            <input id="inp-card-opacity" type="range" min="10" max="100" value="62" />
+          </div>
+          <div class="field-group">
+            <label>Độ mờ kính (Blur): <span id="val-card-blur">16px</span></label>
+            <input id="inp-card-blur" type="range" min="0" max="32" value="16" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Bo góc thẻ: <span id="val-card-radius">20px</span></label>
+            <input id="inp-card-radius" type="range" min="0" max="36" value="20" />
+          </div>
+          <div class="field-group">
+            <label>Phông chữ chính</label>
+            <select id="inp-font">
+              <option value="pixel">Pixel (Silkscreen)</option>
+              <option value="sans">Modern Sans (Inter)</option>
+              <option value="mono">Monospace (JetBrains Mono)</option>
+              <option value="serif">Serif (Playfair Display)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Hiệu ứng tên hiển thị</label>
+            <select id="inp-name-fx">
+              <option value="none">Thường</option>
+              <option value="glow">Phát sáng (Neon Glow)</option>
+              <option value="typewriter">Gõ chữ (Typewriter)</option>
+              <option value="glitch">Glitch</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Hiệu ứng hạt toàn màn hình</label>
+            <select id="inp-particle-fx">
+              <option value="none">Tắt</option>
+              <option value="snow">Tuyết rơi (Snow)</option>
+              <option value="rain">Mưa rơi (Rain)</option>
+              <option value="sparkles">Sao lấp lánh (Sparkles)</option>
+              <option value="embers">Hạt lửa bay (Embers)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Hiệu ứng con trỏ chuột</label>
+            <select id="inp-cursor-fx">
+              <option value="none">Mặc định hệ thống</option>
+              <option value="orb">Vòng sáng theo chuột</option>
+            </select>
+          </div>
+          <div class="field-group inline-check" style="padding-top: 22px;">
+            <input id="inp-card-tilt" type="checkbox" checked />
+            <label for="inp-card-tilt">Nghiêng thẻ 3D khi rê chuột</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SAVE & EXPORT -->
+      <div id="tab-export" class="tab-panel">
+        <h3 class="section-subtitle">Xuất trang web độc lập</h3>
+        <p class="hint">
+          Tải về 1 file <code>index.html</code> duy nhất đã nhúng sẵn toàn bộ CSS, JS và cấu hình profile hiện tại. Bạn có thể up thẳng lên GitHub Pages, Vercel hoặc Netlify.
+        </p>
+        <button id="btn-export-html" class="action-btn primary">⬇ Tải file index.html độc lập</button>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Sao lưu & Khôi phục JSON</h3>
+        <div class="btn-grid">
+          <button id="btn-export-json" class="action-btn">Xuất cấu hình JSON</button>
+          <label class="action-btn" style="text-align:center; cursor:pointer;">
+            Nhập cấu hình JSON
+            <input id="file-import-json" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Đặt lại mặc định</h3>
+        <p class="hint">Xóa toàn bộ profile đã lưu trong trình duyệt và khôi phục 1 profile trống mặc định.</p>
+        <button id="btn-reset-all" class="action-btn danger">Reset toàn bộ về mặc định sạch</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/icons.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/discord.js"></script>
+  <script src="./js/player.js"></script>
+  <script src="./js/effects.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/exporter.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
