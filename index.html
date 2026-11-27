@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>abc.xyz — Bio Profile Studio</title>
+
+  <!-- Google Fonts: Pixel, Monospace, Modern & Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&family=Outfit:wght@400;600;700&family=Pixelify+Sans:wght@500;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Press+Start+2P&family=Rajdhani:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/card.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+  <!-- Background Image / Video & Atmospheric Overlay -->
+  <div id="bg-layer" class="bg-layer">
+    <img id="bg-image" class="bg-media" alt="Background" />
+    <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
+    <div id="bg-dim" class="bg-dim"></div>
+  </div>
+
+  <!-- Background Animated Particle/Weather Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Top Floating URL & Mode Bar -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-left">
+      <span class="brand-dot"></span>
+      <span class="brand-title">BIO STUDIO</span>
+      <div class="profile-switcher">
+        <select id="profile-select" title="Chọn hồ sơ đã lưu"></select>
+        <button id="btn-new-profile" class="icon-btn" title="Tạo hồ sơ mới">+</button>
+        <button id="btn-delete-profile" class="icon-btn danger" title="Xóa hồ sơ hiện tại">✕</button>
+      </div>
+    </div>
+
+    <div class="url-pill">
+      <span class="url-prefix">abc.xyz/</span>
+      <input id="topbar-username" type="text" value="tien" spellcheck="false" />
+      <button id="btn-copy-url" class="pill-btn" title="Sao chép liên kết">Copy</button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-export-json" class="ghost-btn" title="Xuất cấu hình JSON">Xuất JSON</button>
+      <label class="ghost-btn" title="Nhập cấu hình JSON">
+        Nhập JSON
+        <input id="input-import-json" type="file" accept=".json" hidden />
+      </label>
+      <button id="btn-fullscreen" class="primary-btn">Xem toàn màn hình</button>
+    </div>
+  </header>
+
+  <!-- Exit Fullscreen Floating Button -->
+  <button id="btn-exit-fullscreen" class="exit-fullscreen-btn hidden">
+    ✎ Quay lại trình chỉnh sửa
+  </button>
+
+  <!-- Main Workspace -->
+  <main id="workspace" class="workspace">
+    <!-- Left / Center Live Preview Stage -->
+    <section class="preview-stage">
+      <div id="profile-stack" class="profile-stack">
+        <!-- Main Glass Profile Card -->
+        <article id="main-card" class="glass-card main-card">
+          <div class="card-shimmer"></div>
+
+          <!-- Top Row: Avatar + Name + Bio + Socials -->
+          <div class="profile-header">
+            <div id="avatar-wrapper" class="avatar-wrapper effect-electric-blue">
+              <!-- Animated Electric Blue SVG Ring (visible on electric modes) -->
+              <svg class="electric-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <path class="electric-path p1" d="M70,8 C85,6 96,15 109,21 C122,27 132,41 133,56 C134,71 130,85 123,98 C116,111 103,125 88,130 C73,135 56,133 42,126 C28,119 16,106 11,91 C6,76 8,58 15,44 C22,30 35,17 49,12 C56,9 63,9 70,8 Z" />
+                <path class="electric-path p2" d="M70,6 C88,8 101,13 113,24 C125,35 134,50 134,67 C134,84 127,99 116,111 C105,123 90,132 73,133 C56,134 40,127 27,116 C14,105 7,89 7,72 C7,55 14,38 26,26 C38,14 53,5 70,6 Z" />
+              </svg>
+              <div class="avatar-ring-css"></div>
+              <img id="preview-avatar" class="avatar-img" alt="Avatar" />
+              <div id="preview-badge" class="avatar-badge">?</div>
+            </div>
+
+            <div class="profile-identity">
+              <h1 id="preview-name" class="profile-name effect-glow">tien!</h1>
+              <p id="preview-bio" class="profile-bio">nice.</p>
+              <div id="preview-socials" class="social-row"></div>
+            </div>
+          </div>
+
+          <!-- Embedded Discord Status Card -->
+          <div id="discord-box" class="discord-box">
+            <div class="discord-avatar-wrap">
+              <img id="discord-avatar" class="discord-avatar" alt="Discord Avatar" />
+              <span id="discord-status-dot" class="discord-status-dot status-idle"></span>
+            </div>
+            <div class="discord-info">
+              <div class="discord-top-line">
+                <span id="discord-username" class="discord-username">hw5u</span>
+                <span id="discord-live-pill" class="discord-live-pill hidden">LIVE</span>
+              </div>
+              <p id="discord-activity" class="discord-activity">last seen 12 hours ago</p>
+              <a id="discord-btn" class="discord-view-btn" href="#" target="_blank" rel="noopener noreferrer">View Profile</a>
+            </div>
+          </div>
+
+          <!-- Bottom Stats Bar -->
+          <footer class="stats-bar">
+            <button id="btn-like" class="stat-item stat-like" type="button" title="Thả tim">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span id="preview-likes">0</span>
+            </button>
+            <span class="stat-sep">|</span>
+            <div class="stat-item" title="Lượt xem">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              <span id="preview-views">2</span>
+            </div>
+            <span class="stat-sep">|</span>
+            <div class="stat-item" title="Vị trí">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span id="preview-location">HCM</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Bottom Music Player Glass Card -->
+        <article id="music-card" class="glass-card music-card">
+          <div class="music-cover" id="music-cover">
+            <img id="music-cover-img" class="hidden" alt="Cover" />
+            <svg id="music-default-icon" viewBox="0 0 24 24" class="music-note-svg">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+          </div>
+
+          <div class="music-body">
+            <div class="music-title-row">
+              <span id="music-title" class="music-title">4...</span>
+              <span id="music-badge" class="music-badge">AMBIENT</span>
+            </div>
+
+            <div class="music-controls-row">
+              <span id="music-current" class="music-time">0:03</span>
+              <input id="music-seek" class="music-seek" type="range" min="0" max="180" value="3" />
+              <span id="music-duration" class="music-time">3:00</span>
+
+              <div class="music-btns">
+                <button id="btn-prev-track" class="m-btn" title="Bài trước">
+                  <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="btn-play-pause" class="m-btn play-circle" title="Phát / Tạm dừng">
+                  <svg id="icon-play" class="hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button id="btn-next-track" class="m-btn" title="Bài tiếp theo">
+                  <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <audio id="audio-element" preload="metadata"></audio>
+        </article>
+      </div>
+    </section>
+
+    <!-- Right Studio Customization Drawer -->
+    <aside id="editor-panel" class="editor-panel">
+      <nav class="editor-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-profile">Hồ sơ</button>
+        <button class="tab-btn" data-tab="tab-effects">Font & Hiệu ứng</button>
+        <button class="tab-btn" data-tab="tab-discord">Discord</button>
+        <button class="tab-btn" data-tab="tab-socials">Mạng XH</button>
+        <button class="tab-btn" data-tab="tab-music">Nhạc nền</button>
+      </nav>
+
+      <div class="editor-content">
+        <!-- TAB 1: PROFILE & MEDIA -->
+        <div id="tab-profile" class="tab-pane active">
+          <div class="field-group">
+            <label>Đường dẫn cá nhân (Username)</label>
+            <div class="input-with-prefix">
+              <span>abc.xyz/</span>
+              <input id="inp-username" type="text" placeholder="tien" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Tên hiển thị</label>
+              <input id="inp-name" type="text" placeholder="tien!" />
+            </div>
+            <div class="field-group" style="max-width: 110px;">
+              <label>Huy hiệu Avatar</label>
+              <input id="inp-badge" type="text" maxlength="4" placeholder="?" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Tiểu sử (Bio)</label>
+            <input id="inp-bio" type="text" placeholder="nice." />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Vị trí</label>
+              <input id="inp-location" type="text" placeholder="HCM" />
+            </div>
+            <div class="field-group" style="max-width: 90px;">
+              <label>Lượt tim</label>
+              <input id="inp-likes" type="number" min="0" />
+            </div>
+            <div class="field-group" style="max-width: 90px;">
+              <label>Lượt xem</label>
+              <input id="inp-views" type="number" min="0" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <label>Ảnh đại diện (Avatar)</label>
+            <div class="media-upload-row">
+              <input id="inp-avatar-url" type="text" placeholder="Dán URL ảnh hoặc tải file lên..." />
+              <label class="upload-btn">
+                Tải ảnh
+                <input id="file-avatar" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Ảnh / Video nền (Background)</label>
+            <div class="media-upload-row">
+              <input id="inp-bg-url" type="text" placeholder="Dán URL ảnh/video hoặc tải lên..." />
+              <label class="upload-btn">
+                Tải nền
+                <input id="file-bg" type="file" accept="image/*,video/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Độ mờ kính thẻ (<span id="val-blur">18</span>px)</label>
+              <input id="inp-blur" type="range" min="0" max="36" value="18" />
+            </div>
+            <div class="field-group">
+              <label>Độ tối nền (<span id="val-dim">42</span>%)</label>
+              <input id="inp-dim" type="range" min="0" max="85" value="42" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FONTS & EFFECTS -->
+        <div id="tab-effects" class="tab-pane">
+          <div class="field-group">
+            <label>Phông chữ Tên hiển thị (Display Font)</label>
+            <select id="sel-name-font"></select>
+          </div>
+
+          <div class="field-group">
+            <label>Phông chữ Tiểu sử & Giao diện (Body Font)</label>
+            <select id="sel-body-font"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Cỡ chữ tên (<span id="val-name-size">36</span>px)</label>
+              <input id="inp-name-size" type="range" min="22" max="54" value="36" />
+            </div>
+            <div class="field-group" style="max-width: 90px;">
+              <label>Màu chữ</label>
+              <input id="inp-accent-color" type="color" value="#ffffff" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <label>Hiệu ứng động của Bìa / Nền</label>
+            <select id="sel-bg-effect"></select>
+          </div>
+
+          <div class="field-group">
+            <label>Hiệu ứng khung chứa Avatar</label>
+            <select id="sel-avatar-effect"></select>
+          </div>
+
+          <div class="field-group">
+            <label>Hiệu ứng chữ Tên hiển thị</label>
+            <select id="sel-name-effect"></select>
+          </div>
+
+          <div class="field-group">
+            <label>Hiệu ứng thẻ Profile</label>
+            <select id="sel-card-effect"></select>
+          </div>
+        </div>
+
+        <!-- TAB 3: DISCORD PRESENCE -->
+        <div id="tab-discord" class="tab-pane">
+          <div class="info-banner">
+            <strong>Đồng bộ trạng thái Discord trực tiếp:</strong> Nhập <b>Discord User ID</b> để tự động lấy Avatar, trạng thái Online/Idle/DND và hoạt động game/Spotify qua Lanyard API.
+          </div>
+
+          <div class="field-group">
+            <label>Chế độ hiển thị khung Discord</label>
+            <select id="sel-discord-mode">
+              <option value="manual">Tùy chỉnh thủ công (như mẫu hw5u)</option>
+              <option value="lanyard">Đồng bộ Live qua Discord User ID</option>
+              <option value="hidden">Ẩn khung Discord</option>
+            </select>
+          </div>
+
+          <div id="discord-lanyard-fields" class="hidden">
+            <div class="field-group">
+              <label>Discord User ID (17–20 số)</label>
+              <div class="media-upload-row">
+                <input id="inp-discord-id" type="text" placeholder="Ví dụ: 944905106887925762" />
+                <button id="btn-sync-discord" class="upload-btn" type="button">Đồng bộ</button>
+              </div>
+              <small id="discord-sync-status" class="helper-text">Tài khoản cần tham gia server Lanyard để bật API công khai.</small>
+            </div>
+          </div>
+
+          <div id="discord-manual-fields">
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tên tài khoản Discord</label>
+                <input id="inp-discord-name" type="text" placeholder="hw5u" />
+              </div>
+              <div class="field-group" style="max-width: 135px;">
+                <label>Trạng thái</label>
+                <select id="sel-discord-status">
+                  <option value="online">Online (Xanh)</option>
+                  <option value="idle">Idle (Vàng)</option>
+                  <option value="dnd">Do Not Disturb</option>
+                  <option value="offline">Offline (Xám)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Dòng trạng thái / Hoạt động</label>
+              <input id="inp-discord-activity" type="text" placeholder="last seen 12 hours ago" />
+            </div>
+
+            <div class="field-group">
+              <label>Avatar khung Discord</label>
+              <div class="media-upload-row">
+                <input id="inp-discord-avatar" type="text" placeholder="Dán URL ảnh hoặc tải file..." />
+                <label class="upload-btn">
+                  Tải ảnh
+                  <input id="file-discord-avatar" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Chữ nút bấm</label>
+              <input id="inp-discord-btn-text" type="text" placeholder="View Profile" />
+            </div>
+            <div class="field-group">
+              <label>Link nút bấm Discord</label>
+              <input id="inp-discord-btn-url" type="text" placeholder="https://discord.com/users/..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SOCIAL PLATFORMS -->
+        <div id="tab-socials" class="tab-pane">
+          <div class="field-row">
+            <div class="field-group" style="max-width: 145px;">
+              <label>Nền tảng</label>
+              <select id="sel-social-platform"></select>
+            </div>
+            <div class="field-group">
+              <label>Link / Username</label>
+              <input id="inp-social-url" type="text" placeholder="https://tiktok.com/@..." />
+            </div>
+          </div>
+          <button id="btn-add-social" class="full-btn" type="button">+ Thêm liên kết nền tảng</button>
+
+          <div class="divider"></div>
+          <label class="section-label">Danh sách liên kết đang hiển thị</label>
+          <div id="social-list-editor" class="social-list-editor"></div>
+        </div>
+
+        <!-- TAB 5: BACKGROUND MUSIC -->
+        <div id="tab-music" class="tab-pane">
+          <div class="field-group">
+            <label>Hiển thị trình phát nhạc</label>
+            <select id="sel-music-visible">
+              <option value="true">Hiển thị thẻ nhạc phía dưới</option>
+              <option value="false">Ẩn thẻ nhạc</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Tên bài hát hiển thị</label>
+            <input id="inp-music-title" type="text" placeholder="4..." />
+          </div>
+
+          <div class="field-group">
+            <label>Tải lên file nhạc nền (MP3, WAV, OGG, M4A)</label>
+            <label class="dropzone-upload">
+              <span>🎵 Chọn file nhạc từ thiết bị của bạn</span>
+              <small id="uploaded-audio-name">Đang dùng âm thanh mẫu mặc định</small>
+              <input id="file-audio" type="file" accept="audio/*" hidden />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label>Ảnh bìa bài hát (tùy chọn)</label>
+            <div class="media-upload-row">
+              <input id="inp-music-cover" type="text" placeholder="Để trống để dùng icon nốt nhạc" />
+              <label class="upload-btn">
+                Tải bìa
+                <input id="file-music-cover" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Âm lượng (<span id="val-volume">75</span>%)</label>
+            <input id="inp-volume" type="range" min="0" max="100" value="75" />
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast">Đã sao chép!</div>
+
+  <!-- Modular JavaScript (Order matters for global BioStudio namespace) -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/discord.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
