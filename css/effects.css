@@ -1,0 +1,201 @@
+/* =========================================================
+   EFFECTS.CSS — Hiệu ứng Khung Avatar, Chữ Tên & Thẻ Profile
+   ========================================================= */
+
+/* ----- 1. AVATAR FRAME EFFECTS ----- */
+.electric-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+.avatar-ring-css {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Electric Blue Wavy Energy (Default matching reference image) */
+.effect-electric-blue .electric-svg,
+.effect-electric-purple .electric-svg {
+  display: block;
+}
+
+.effect-electric-blue .electric-path {
+  fill: none;
+  stroke: #0ea5e9;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #38bdf8);
+}
+
+.effect-electric-purple .electric-path {
+  fill: none;
+  stroke: #a855f7;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px #c084fc);
+}
+
+.electric-path.p1 {
+  stroke-dasharray: 42 18 24 14;
+  animation: electricSpin1 4.2s linear infinite;
+  transform-origin: 70px 70px;
+}
+
+.electric-path.p2 {
+  stroke-dasharray: 28 22 48 16;
+  opacity: 0.85;
+  animation: electricSpin2 3.1s linear infinite reverse;
+  transform-origin: 70px 70px;
+}
+
+@keyframes electricSpin1 {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.025); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes electricSpin2 {
+  0% { transform: rotate(0deg) scale(1.02); }
+  50% { transform: rotate(180deg) scale(0.985); }
+  100% { transform: rotate(360deg) scale(1.02); }
+}
+
+/* Neon Pulse Ring */
+.effect-neon-pulse .avatar-ring-css {
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 18px #38bdf8, inset 0 0 12px #38bdf8;
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 0.45; }
+}
+
+/* RGB Spinning Gradient Ring */
+.effect-rgb-spin .avatar-ring-css {
+  inset: 2px;
+  background: conic-gradient(#ff0055, #ffcc00, #00ff88, #00ccff, #aa00ff, #ff0055);
+  animation: spin360 2.4s linear infinite;
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+}
+
+@keyframes spin360 {
+  to { transform: rotate(360deg); }
+}
+
+/* Fire Ring */
+.effect-fire-ring .avatar-ring-css {
+  inset: 2px;
+  background: conic-gradient(#f97316, #ef4444, #eab308, #dc2626, #f97316);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.75);
+  animation: fireFlicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes fireFlicker {
+  0% { transform: rotate(0deg) scale(1); filter: brightness(1); }
+  100% { transform: rotate(25deg) scale(1.04); filter: brightness(1.25); }
+}
+
+/* Glitch Frame */
+.effect-glitch-frame .avatar-img {
+  animation: avatarGlitch 2.8s infinite;
+}
+
+@keyframes avatarGlitch {
+  0%, 90%, 100% { transform: translate(0, 0); filter: none; }
+  92% { transform: translate(-3px, 1px); filter: drop-shadow(3px 0 #ff0055) drop-shadow(-3px 0 #00f0ff); }
+  94% { transform: translate(3px, -1px); filter: drop-shadow(-3px 0 #ff0055) drop-shadow(3px 0 #00f0ff); }
+  96% { transform: translate(-2px, 0); }
+}
+
+/* Angel Halo */
+.effect-angel-halo .avatar-ring-css {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
+}
+
+/* ----- 2. NAME TEXT EFFECTS ----- */
+.profile-name.effect-glow {
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+.profile-name.effect-glitch {
+  animation: textGlitch 2.5s infinite;
+}
+
+@keyframes textGlitch {
+  0%, 88%, 100% { text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); transform: skewX(0deg); }
+  90% { text-shadow: -3px 0 #ff0055, 3px 0 #00f0ff; transform: skewX(-6deg); }
+  93% { text-shadow: 3px 0 #ff0055, -3px 0 #00f0ff; transform: skewX(6deg); }
+  96% { text-shadow: -2px 0 #ff0055, 2px 0 #00f0ff; transform: skewX(0deg); }
+}
+
+.profile-name.effect-rainbow {
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #ff6b6b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: rainbowFlow 3.5s linear infinite;
+}
+
+@keyframes rainbowFlow {
+  to { background-position: 200% center; }
+}
+
+.profile-name.effect-neon-flicker {
+  text-shadow: 0 0 8px #38bdf8, 0 0 20px #0284c7, 0 0 36px #0369a1;
+  animation: neonFlicker 3.2s infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.45; }
+}
+
+.profile-name.effect-float {
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ----- 3. CARD SURFACE EFFECTS ----- */
+.card-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 50%, transparent 70%);
+  transform: translateX(-100%);
+  display: none;
+}
+
+.card-glass-shimmer .card-shimmer {
+  display: block;
+  animation: shimmerSweep 4.5s infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(120%); }
+}
+
+.card-pulse-border {
+  animation: cardBorderGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes cardBorderGlow {
+  from { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+  to { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 24px 60px rgba(14, 165, 233, 0.22); }
+}

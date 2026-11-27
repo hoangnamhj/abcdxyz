@@ -1,0 +1,421 @@
+/* =========================================================
+   CARD.CSS — Thẻ Profile Kính Mờ, Avatar, Discord Box, Stats & Music
+   ========================================================= */
+
+.profile-stack {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  perspective: 1000px;
+}
+
+.glass-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.main-card {
+  padding: 26px 24px 18px;
+}
+
+/* Header: Avatar + Identity */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.avatar-img {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  background: #181a20;
+}
+
+.avatar-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  background: #ffffff;
+  color: #0b0c10;
+  border: 2.5px solid #0b0c10;
+  border-radius: 16px 16px 16px 4px;
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.avatar-badge:empty {
+  display: none;
+}
+
+.profile-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: var(--name-size);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: -0.02em;
+  word-break: break-word;
+  margin-bottom: 6px;
+}
+
+.profile-bio {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+}
+
+.social-link {
+  color: #ffffff;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px) scale(1.12);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Embedded Discord Status Card (hw5u) */
+.discord-box {
+  margin-top: 20px;
+  padding: 12px 14px;
+  background: rgba(12, 13, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.discord-avatar-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.discord-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1f222a;
+}
+
+.discord-status-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid #141519;
+}
+
+.status-online { background: #23a55a; }
+.status-idle { background: #f0b232; }
+.status-dnd { background: #f23f43; }
+.status-offline { background: #80848e; }
+
+.discord-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.discord-top-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.discord-username {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discord-live-pill {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(35, 165, 90, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.discord-activity {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 2px 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discord-view-btn {
+  display: inline-block;
+  background: #248046;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.discord-view-btn:hover {
+  background: #2da057;
+  transform: translateY(-1px);
+}
+
+/* Bottom Stats Row: ♥ 0 | 👁 2 | 📍 HCM */
+.stats-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-like {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s;
+}
+
+.stat-like:hover {
+  transform: scale(1.1);
+}
+
+.stat-like.liked .stat-icon {
+  fill: #f43f5e;
+}
+
+.stat-icon {
+  width: 14px;
+  height: 14px;
+  fill: #ffffff;
+}
+
+.stat-sep {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+}
+
+/* Bottom Music Player Card */
+.music-card {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 22px;
+}
+
+.music-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(10, 11, 14, 0.65);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.music-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.music-note-svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffffff;
+}
+
+.music-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.music-title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.05em;
+}
+
+.music-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-time {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-seek {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.music-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.music-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+}
+
+.m-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.m-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.m-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.m-btn.play-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b0c10;
+  opacity: 1;
+}
