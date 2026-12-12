@@ -1,447 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioLinks Profile Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/card.css" />
-  <link rel="stylesheet" href="./css/effects.css" />
-  <link rel="stylesheet" href="./css/editor.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Tải Kir Desktop cho Windows và kết nối iPhone với máy tính qua USB.">
+  <title>Tải Kir Desktop</title>
+  <link rel="icon" href="kir.png" type="image/png">
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; color: #edf5f0; background: #101715; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #9cf8ca; outline-offset: 5px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid #293630; }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; font-weight: 700; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .nav-link { font-size: .9rem; text-underline-offset: .3em; color: #b6c8bf; }
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 42px; padding-block: 82px 68px; }
+    .platform { color: #a5c5b7; font-size: .8rem; letter-spacing: .13em; font-weight: 650; }
+    h1 { margin: 12px 0 18px; font-size: clamp(3rem, 7vw, 6.2rem); letter-spacing: -.075em; line-height: .98; }
+    p { line-height: 1.65; }
+    .lead { max-width: 36ch; margin: 0 0 30px; color: #c3d2cb; font-size: 1.16rem; }
+    .download { display: inline-flex; min-height: 52px; align-items: center; gap: 14px; padding: 0 20px; background: #9cf8ca; color: #0d2117; font-weight: 750; text-decoration: none; border-radius: 10px; }
+    .download:hover { background: #c2ffdd; }
+    .download svg { width: 20px; height: 20px; }
+    .meta { color: #a5b8ad; font-size: .87rem; margin: 12px 0 0; }
+    .art { display: grid; place-items: center; min-height: 340px; overflow: hidden; border: 1px solid #314a3e; border-radius: 28px; background: radial-gradient(ellipse at 50% 72%, #275846, transparent 68%), repeating-linear-gradient(135deg, transparent 0 28px, #a0edbc10 29px 30px), #152922; }
+    .art img { width: clamp(118px, 16vw, 180px); height: auto; aspect-ratio: 1; border-radius: 26%; transform: rotate(-8deg); box-shadow: 0 18px 65px #07120eb3, 0 0 0 12px #d4ffe023; }
+    .install { border-top: 1px solid #293630; padding-block: 30px 42px; }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; }
+    ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; padding-left: 1.5em; }
+    li { padding-left: .25em; color: #c3d2cb; line-height: 1.55; }
+    li::marker { color: #9cf8ca; font-weight: 700; }
+    code { overflow-wrap: anywhere; color: #d4eee0; }
+    .path { margin: 24px 0 0; color: #a5b8ad; font-size: .86rem; }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero { grid-template-columns: 1fr; padding-block: 46px 34px; gap: 30px; }
+      .art { min-height: 190px; }
+      ol { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Background Layer -->
-  <div id="bg-layer" class="bg-layer">
-    <img id="bg-image" class="bg-media hidden" alt="" />
-    <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
-    <div id="bg-overlay" class="bg-overlay"></div>
-  </div>
-
-  <!-- Ambient Particle Canvas -->
-  <canvas id="fx-canvas" class="fx-canvas"></canvas>
-
-  <!-- Custom Cursor Follower -->
-  <div id="cursor-orb" class="cursor-orb hidden"></div>
-
-  <!-- Click-to-Enter Splash Overlay -->
-  <div id="enter-overlay" class="enter-overlay hidden">
-    <div class="enter-content">
-      <span id="enter-text" class="enter-text">click to enter...</span>
-    </div>
-  </div>
-
-  <!-- Top Floating Toolbar -->
-  <header id="studio-topbar" class="studio-topbar">
-    <div class="topbar-left">
-      <span id="preview-url-pill" class="url-pill">abc.xyz/username</span>
-    </div>
-    <div class="topbar-right">
-      <button id="btn-toggle-view" class="topbar-btn" title="Chế độ xem khách (ẩn thanh công cụ)">
-        <span class="btn-dot"></span>
-        <span id="view-mode-label">Preview Mode</span>
-      </button>
-      <button id="btn-toggle-editor" class="topbar-btn primary" title="Mở trình chỉnh sửa (Phím E)">
-        Studio Editor
-      </button>
-    </div>
+  <header>
+    <nav class="wrap" aria-label="Điều hướng">
+      <a class="brand" href="./index.html"><img src="kir.png" alt="" width="34" height="34">Kir</a>
+      <a class="nav-link" href="#cai-dat">Hướng dẫn cài đặt</a>
+    </nav>
   </header>
-
-  <!-- Floating Return Button when in Clean Public View -->
-  <button id="btn-exit-public" class="exit-public-btn hidden" title="Quay lại Studio">
-    ✎ Edit
-  </button>
-
-  <!-- Main Stage -->
-  <main id="stage" class="stage">
-    <section id="profile-card" class="profile-card" data-tilt="true">
-      <!-- Top Meta Row (Views + Badges) -->
-      <div id="card-meta-row" class="card-meta-row hidden">
-        <div id="views-pill" class="views-pill hidden" title="Lượt xem trang">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span id="views-count">0</span>
-        </div>
-        <div id="badges-list" class="badges-list"></div>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="platform">WINDOWS 10 / 11 · X64</div>
+        <h1 id="title">Kir Desktop</h1>
+        <p class="lead">Hiển thị iPhone trên PC qua USB, điều khiển bằng chuột và bàn phím.</p>
+        <a class="download" href="https://github.com/hoangnamhj/abcdxyz/releases/download/v1.0.0-dpad.20261212/Kir_Setup.exe" download="Kir_Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+          Tải cho Windows
+        </a>
+        <p class="meta">Phiên bản 1.0.0 &middot; Bản D-pad mới 12/12/2026 &middot; Kir_Setup.exe</p>
       </div>
-
-      <!-- Profile Header -->
-      <div class="profile-header">
-        <div id="avatar-wrapper" class="avatar-wrapper">
-          <img id="profile-avatar" class="profile-avatar hidden" alt="Avatar" />
-          <div id="avatar-placeholder" class="avatar-placeholder">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </div>
-          <span id="avatar-status-dot" class="avatar-status-dot hidden"></span>
-        </div>
-
-        <div class="profile-identity">
-          <h1 id="profile-name" class="profile-name is-placeholder">Your Name</h1>
-          <p id="profile-location" class="profile-location hidden"></p>
-        </div>
-      </div>
-
-      <!-- Bio Section -->
-      <p id="profile-bio" class="profile-bio hidden"></p>
-
-      <!-- Discord Presence Widget -->
-      <div id="discord-box" class="discord-box hidden">
-        <div class="discord-avatar-wrap">
-          <img id="discord-avatar" class="discord-avatar" alt="Discord Avatar" />
-          <span id="discord-status-badge" class="discord-status-badge offline"></span>
-        </div>
-        <div class="discord-info">
-          <div class="discord-top">
-            <span id="discord-username" class="discord-username">Discord User</span>
-            <span id="discord-tag" class="discord-tag">Lanyard</span>
-          </div>
-          <p id="discord-activity" class="discord-activity">Đang đồng bộ trạng thái...</p>
-        </div>
-      </div>
-
-      <!-- Social Icon Row -->
-      <div id="socials-row" class="socials-row hidden"></div>
-
-      <!-- Featured Link Buttons -->
-      <div id="links-stack" class="links-stack hidden"></div>
-
-      <!-- Embedded Audio Player -->
-      <div id="audio-widget" class="audio-widget hidden">
-        <button id="audio-play-btn" class="audio-play-btn" aria-label="Play or Pause">
-          <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <polygon points="6 4 20 12 6 20 6 4"></polygon>
-          </svg>
-          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <rect x="6" y="4" width="4" height="16"></rect>
-            <rect x="14" y="4" width="4" height="16"></rect>
-          </svg>
-        </button>
-        <div class="audio-meta">
-          <span id="audio-title" class="audio-title">Ambient Track</span>
-          <div class="audio-progress-wrap" id="audio-progress-wrap">
-            <div id="audio-progress-bar" class="audio-progress-bar"></div>
-          </div>
-        </div>
-        <div class="audio-volume-wrap">
-          <button id="audio-mute-btn" class="audio-mute-btn" aria-label="Mute">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-          </button>
-          <input id="audio-volume" type="range" min="0" max="1" step="0.02" value="0.5" />
-        </div>
-        <audio id="bg-audio" loop preload="metadata"></audio>
-      </div>
+      <div class="art"><img src="kir.png" alt="Logo Kir" width="180" height="180"></div>
+    </section>
+    <section class="install" id="cai-dat" aria-labelledby="install-title">
+      <h2 id="install-title">Cài đặt và kết nối</h2>
+      <ol>
+        <li>Mở <strong>Kir_Setup.exe</strong> và chọn <strong>Cài đặt</strong>.</li>
+        <li>Cắm iPhone qua USB. Mở khóa và chọn <strong>Tin cậy</strong> nếu iPhone hỏi.</li>
+        <li>Mở Kir từ menu Start và bấm <strong>Kết nối và điều khiển</strong>.</li>
+      </ol>
+      <p class="path">Thư mục mặc định <code>%LOCALAPPDATA%\Programs\Kir Desktop</code></p>
+      <p class="meta">Windows cần Apple Devices hoặc trình điều khiển Apple tương thích để nhận iPhone.</p>
     </section>
   </main>
-
-  <!-- Studio Editor Drawer -->
-  <aside id="editor-drawer" class="editor-drawer hidden" aria-label="Profile Studio Editor">
-    <div class="editor-header">
-      <div class="editor-title-group">
-        <h2>Profile Studio</h2>
-        <span class="editor-badge">All Unlocked</span>
-      </div>
-      <button id="btn-close-editor" class="icon-close-btn" title="Đóng trình chỉnh sửa">✕</button>
-    </div>
-
-    <!-- Profile Selector Bar -->
-    <div class="profile-switcher">
-      <select id="profile-select" aria-label="Chọn profile"></select>
-      <button id="btn-new-profile" class="mini-btn" title="Tạo profile trống mới">+ Mới</button>
-      <button id="btn-dup-profile" class="mini-btn" title="Nhân bản profile hiện tại">Nhân bản</button>
-      <button id="btn-del-profile" class="mini-btn danger" title="Xóa profile này">Xóa</button>
-    </div>
-
-    <!-- Editor Tabs -->
-    <nav class="editor-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="tab-identity">Hồ sơ</button>
-      <button class="tab-btn" data-tab="tab-links">Liên kết</button>
-      <button class="tab-btn" data-tab="tab-media">Nền & Nhạc</button>
-      <button class="tab-btn" data-tab="tab-style">Giao diện</button>
-      <button class="tab-btn" data-tab="tab-export">Lưu & Xuất</button>
-    </nav>
-
-    <div class="editor-body">
-      <!-- TAB 1: IDENTITY & DISCORD -->
-      <div id="tab-identity" class="tab-panel active">
-        <div class="field-group">
-          <label>Đường dẫn hiển thị (Slug)</label>
-          <div class="input-prefix-wrap">
-            <span>abc.xyz/</span>
-            <input id="inp-slug" type="text" placeholder="username" />
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label>Tên hiển thị</label>
-          <input id="inp-name" type="text" placeholder="Để trống nếu chưa đặt tên..." />
-        </div>
-
-        <div class="field-group">
-          <label>Tiểu sử (Bio)</label>
-          <textarea id="inp-bio" rows="2" placeholder="Nhập giới thiệu ngắn..."></textarea>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Vị trí (tùy chọn)</label>
-            <input id="inp-location" type="text" placeholder="VD: Ho Chi Minh City" />
-          </div>
-          <div class="field-group">
-            <label>Lượt xem hiển thị</label>
-            <input id="inp-views" type="number" min="0" placeholder="0" />
-          </div>
-        </div>
-
-        <div class="field-group inline-check">
-          <input id="inp-show-views" type="checkbox" />
-          <label for="inp-show-views">Hiển thị bộ đếm lượt xem trên thẻ</label>
-        </div>
-
-        <div class="field-group">
-          <label>Avatar (URL ảnh hoặc tải file lên)</label>
-          <div class="file-url-row">
-            <input id="inp-avatar" type="text" placeholder="https://..." />
-            <label class="upload-pill">
-              Tải ảnh
-              <input id="file-avatar" type="file" accept="image/*" hidden />
-            </label>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Huy hiệu (Badges)</h3>
-        <div id="badge-picker" class="badge-picker"></div>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Trạng thái Discord (Lanyard API)</h3>
-        <div class="field-group inline-check">
-          <input id="inp-discord-enabled" type="checkbox" />
-          <label for="inp-discord-enabled">Bật khung hiển thị Discord</label>
-        </div>
-        <div class="field-group">
-          <label>Discord User ID (17–19 chữ số)</label>
-          <input id="inp-discord-id" type="text" placeholder="VD: 123456789012345678" />
-          <small class="hint">Tài khoản cần tham gia Discord của Lanyard để đồng bộ trạng thái live.</small>
-        </div>
-        <div class="field-row">
-          <div class="field-group">
-            <label>Tên dự phòng (nếu offline API)</label>
-            <input id="inp-discord-name" type="text" placeholder="Để trống nếu không cần" />
-          </div>
-          <div class="field-group">
-            <label>Dòng trạng thái phụ</label>
-            <input id="inp-discord-status" type="text" placeholder="Tùy chọn..." />
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: SOCIALS & LINKS -->
-      <div id="tab-links" class="tab-panel">
-        <h3 class="section-subtitle">Icon mạng xã hội</h3>
-        <p class="hint">Mặc định để trống. Chọn nền tảng và nhập username hoặc link đầy đủ để thêm.</p>
-        <div class="add-social-bar">
-          <select id="sel-social-platform"></select>
-          <input id="inp-social-value" type="text" placeholder="Username hoặc URL..." />
-          <button id="btn-add-social" class="mini-btn primary">Thêm</button>
-        </div>
-        <div id="editor-socials-list" class="repeater-list"></div>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Nút liên kết nổi bật (Link Buttons)</h3>
-        <div class="add-link-box">
-          <input id="inp-link-title" type="text" placeholder="Tiêu đề nút (VD: Portfolio, Shop...)" />
-          <input id="inp-link-subtitle" type="text" placeholder="Mô tả ngắn (tùy chọn)" />
-          <div class="add-social-bar">
-            <input id="inp-link-url" type="text" placeholder="https://..." />
-            <button id="btn-add-link" class="mini-btn primary">Thêm nút</button>
-          </div>
-        </div>
-        <div id="editor-links-list" class="repeater-list"></div>
-      </div>
-
-      <!-- TAB 3: BACKGROUND & AUDIO -->
-      <div id="tab-media" class="tab-panel">
-        <h3 class="section-subtitle">Hình nền / Video nền</h3>
-        <div class="field-group">
-          <label>Loại nền</label>
-          <select id="inp-bg-type">
-            <option value="none">Màu tối mặc định (Không ảnh/video)</option>
-            <option value="image">Ảnh tĩnh / GIF (URL hoặc tải lên)</option>
-            <option value="video">Video lặp nền (MP4 / WebM URL)</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label>URL Hình nền / Video nền</label>
-          <div class="file-url-row">
-            <input id="inp-bg-url" type="text" placeholder="https://... (.jpg, .png, .gif, .mp4)" />
-            <label class="upload-pill">
-              Tải ảnh
-              <input id="file-bg" type="file" accept="image/*" hidden />
-            </label>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Độ tối phủ nền: <span id="val-bg-dim">55%</span></label>
-            <input id="inp-bg-dim" type="range" min="0" max="95" value="55" />
-          </div>
-          <div class="field-group">
-            <label>Độ mờ nền: <span id="val-bg-blur">0px</span></label>
-            <input id="inp-bg-blur" type="range" min="0" max="24" value="0" />
-          </div>
-        </div>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Nhạc nền & Màn hình Click-to-Enter</h3>
-        <div class="field-group">
-          <label>Link file nhạc (MP3 / OGG / WAV) hoặc tải từ máy</label>
-          <div class="file-url-row">
-            <input id="inp-audio-url" type="text" placeholder="https://.../song.mp3" />
-            <label class="upload-pill">
-              Tải nhạc
-              <input id="file-audio" type="file" accept="audio/*" hidden />
-            </label>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label>Tên bài hát hiển thị</label>
-          <input id="inp-audio-title" type="text" placeholder="VD: midnight drift" />
-        </div>
-
-        <div class="field-group inline-check">
-          <input id="inp-enter-enabled" type="checkbox" />
-          <label for="inp-enter-enabled">Bật màn hình chờ "Click to Enter" trước khi vào profile</label>
-        </div>
-        <div class="field-group">
-          <label>Chữ trên màn hình chờ</label>
-          <input id="inp-enter-text" type="text" placeholder="click to enter..." />
-        </div>
-      </div>
-
-      <!-- TAB 4: VISUAL STYLE & EFFECTS -->
-      <div id="tab-style" class="tab-panel">
-        <div class="field-row">
-          <div class="field-group">
-            <label>Màu chủ đạo (Accent)</label>
-            <input id="inp-accent" type="color" value="#ffffff" />
-          </div>
-          <div class="field-group">
-            <label>Màu nền thẻ (Card)</label>
-            <input id="inp-card-bg" type="color" value="#0d0f14" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Độ đục thẻ: <span id="val-card-opacity">62%</span></label>
-            <input id="inp-card-opacity" type="range" min="10" max="100" value="62" />
-          </div>
-          <div class="field-group">
-            <label>Độ mờ kính (Blur): <span id="val-card-blur">16px</span></label>
-            <input id="inp-card-blur" type="range" min="0" max="32" value="16" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Bo góc thẻ: <span id="val-card-radius">20px</span></label>
-            <input id="inp-card-radius" type="range" min="0" max="36" value="20" />
-          </div>
-          <div class="field-group">
-            <label>Phông chữ chính</label>
-            <select id="inp-font">
-              <option value="pixel">Pixel (Silkscreen)</option>
-              <option value="sans">Modern Sans (Inter)</option>
-              <option value="mono">Monospace (JetBrains Mono)</option>
-              <option value="serif">Serif (Playfair Display)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Hiệu ứng tên hiển thị</label>
-            <select id="inp-name-fx">
-              <option value="none">Thường</option>
-              <option value="glow">Phát sáng (Neon Glow)</option>
-              <option value="typewriter">Gõ chữ (Typewriter)</option>
-              <option value="glitch">Glitch</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label>Hiệu ứng hạt toàn màn hình</label>
-            <select id="inp-particle-fx">
-              <option value="none">Tắt</option>
-              <option value="snow">Tuyết rơi (Snow)</option>
-              <option value="rain">Mưa rơi (Rain)</option>
-              <option value="sparkles">Sao lấp lánh (Sparkles)</option>
-              <option value="embers">Hạt lửa bay (Embers)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label>Hiệu ứng con trỏ chuột</label>
-            <select id="inp-cursor-fx">
-              <option value="none">Mặc định hệ thống</option>
-              <option value="orb">Vòng sáng theo chuột</option>
-            </select>
-          </div>
-          <div class="field-group inline-check" style="padding-top: 22px;">
-            <input id="inp-card-tilt" type="checkbox" checked />
-            <label for="inp-card-tilt">Nghiêng thẻ 3D khi rê chuột</label>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 5: SAVE & EXPORT -->
-      <div id="tab-export" class="tab-panel">
-        <h3 class="section-subtitle">Xuất trang web độc lập</h3>
-        <p class="hint">
-          Tải về 1 file <code>index.html</code> duy nhất đã nhúng sẵn toàn bộ CSS, JS và cấu hình profile hiện tại. Bạn có thể up thẳng lên GitHub Pages, Vercel hoặc Netlify.
-        </p>
-        <button id="btn-export-html" class="action-btn primary">⬇ Tải file index.html độc lập</button>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Sao lưu & Khôi phục JSON</h3>
-        <div class="btn-grid">
-          <button id="btn-export-json" class="action-btn">Xuất cấu hình JSON</button>
-          <label class="action-btn" style="text-align:center; cursor:pointer;">
-            Nhập cấu hình JSON
-            <input id="file-import-json" type="file" accept=".json,application/json" hidden />
-          </label>
-        </div>
-
-        <div class="divider"></div>
-        <h3 class="section-subtitle">Đặt lại mặc định</h3>
-        <p class="hint">Xóa toàn bộ profile đã lưu trong trình duyệt và khôi phục 1 profile trống mặc định.</p>
-        <button id="btn-reset-all" class="action-btn danger">Reset toàn bộ về mặc định sạch</button>
-      </div>
-    </div>
-  </aside>
-
-  <script src="./js/config.js"></script>
-  <script src="./js/icons.js"></script>
-  <script src="./js/storage.js"></script>
-  <script src="./js/discord.js"></script>
-  <script src="./js/player.js"></script>
-  <script src="./js/effects.js"></script>
-  <script src="./js/renderer.js"></script>
-  <script src="./js/exporter.js"></script>
-  <script src="./js/app.js"></script>
 </body>
 </html>
