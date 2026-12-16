@@ -35,47 +35,10 @@
     ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; padding-left: 1.5em; }
     li { padding-left: .25em; color: #c3d2cb; line-height: 1.55; }
     li::marker { color: #9cf8ca; font-weight: 700; }
-    code { overflow-wrap: anywhere; color: #d4eee0; }
-    .path { margin: 24px 0 0; color: #a5b8ad; font-size: .86rem; }
+    .contact { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .contact-label { color: #a5b8ad; font-size: .88rem; margin-right: 4px; }
+    .contact-link { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 15px; border: 1px solid #314a3e; border-radius: 10px; background: #152922; color: #edf5f0; font-size: .9rem; font-weight: 600; text-decoration: none; transition: border-color .15s, background .15s; }
+    .contact-link:hover { border-color: #9cf8ca; background: #1b352c; }
+    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
     @media (max-width: 700px) {
-      .wrap { width: calc(100% - 36px); }
-      .hero { grid-template-columns: 1fr; padding-block: 46px 34px; gap: 30px; }
-      .art { min-height: 190px; }
-      ol { grid-template-columns: 1fr; gap: 12px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <nav class="wrap" aria-label="Điều hướng">
-      <a class="brand" href="./index.html"><img src="kir.png" alt="" width="34" height="34">Kir</a>
-      <a class="nav-link" href="#cai-dat">Hướng dẫn cài đặt</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <div>
-        <div class="platform">WINDOWS 10 / 11 · X64</div>
-        <h1 id="title">Kir Desktop</h1>
-        <p class="lead">Hiển thị iPhone trên PC qua USB, điều khiển bằng chuột và bàn phím.</p>
-        <a class="download" href="https://github.com/hoangnamhj/abcdxyz/releases/latest/download/Kir_Setup.exe" download="Kir_Setup.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
-          Tải cho Windows
-        </a>
-        <p class="meta">Phiên bản 1.0.0 &middot; Bản 13/12/2026 &middot; Kir_Setup.exe</p>
-      </div>
-      <div class="art"><img src="kir.png" alt="Logo Kir" width="180" height="180"></div>
-    </section>
-    <section class="install" id="cai-dat" aria-labelledby="install-title">
-      <h2 id="install-title">Cài đặt và kết nối</h2>
-      <ol>
-        <li>Mở <strong>Kir_Setup.exe</strong> và chọn <strong>Cài đặt</strong>.</li>
-        <li>Cắm iPhone qua USB. Mở khóa và chọn <strong>Tin cậy</strong> nếu iPhone hỏi.</li>
-        <li>Mở Kir từ menu Start và bấm <strong>Kết nối và điều khiển</strong>.</li>
-      </ol>
-      <p class="path">Discord Buy Key: f7wx</code></p>
-      <p class="meta">Mượt mà, không lag, giao diện đẹp</p>
-    </section>
-  </main>
-</body>
-</html>
+      .wrap {
