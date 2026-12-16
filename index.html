@@ -41,4 +41,58 @@
     .contact-link:hover { border-color: #9cf8ca; background: #1b352c; }
     .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
     @media (max-width: 700px) {
-      .wrap {
+      .wrap { width: calc(100% - 36px); }
+      .hero { grid-template-columns: 1fr; padding-block: 46px 34px; gap: 30px; }
+      .art { min-height: 190px; }
+      ol { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Điều hướng">
+      <a class="brand" href="./index.html"><img src="kir.png" alt="" width="34" height="34">Kir</a>
+      <a class="nav-link" href="#cai-dat">Hướng dẫn cài đặt</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="platform">WINDOWS 10 / 11 · X64</div>
+        <h1 id="title">Kir Desktop</h1>
+        <p class="lead">Hiển thị iPhone trên PC qua USB, điều khiển bằng chuột và bàn phím.</p>
+        <a class="download" href="https://github.com/hoangnamhj/abcdxyz/releases/latest/download/Kir_Setup.exe" download="Kir_Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+          Tải cho Windows
+        </a>
+        <p class="meta">Phiên bản 1.0.0 &middot; Bản 13/12/2026 &middot; Kir_Setup.exe</p>
+      </div>
+      <div class="art"><img src="kir.png" alt="Logo Kir" width="180" height="180"></div>
+    </section>
+    <section class="install" id="cai-dat" aria-labelledby="install-title">
+      <h2 id="install-title">Cài đặt và kết nối</h2>
+      <ol>
+        <li>Mở <strong>Kir_Setup.exe</strong> và chọn <strong>Cài đặt</strong>.</li>
+        <li>Cắm iPhone qua USB. Mở khóa và chọn <strong>Tin cậy</strong> nếu iPhone hỏi.</li>
+        <li>Mở Kir từ menu Start và bấm <strong>Kết nối và điều khiển</strong>.</li>
+      </ol>
+      <div class="contact" aria-label="Liên hệ">
+        <span class="contact-label">Liên hệ &amp; Mua key:</span>
+        <a class="contact-link" href="https://www.facebook.com/zyezyuo/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#fff" d="M16.671 15.469l.532-3.469h-3.328V9.75c0-.949.465-1.875 1.956-1.875h1.513V4.922s-1.374-.234-2.686-.234c-2.741 0-4.533 1.662-4.533 4.669V12H7.078v3.469h3.047V23.85a12.1 12.1 0 0 0 3.75 0v-8.381h2.796z"/>
+          </svg>
+          Facebook
+        </a>
+        <a class="contact-link" href="https://discord.gg/R3QNPPN6tV" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          Discord (f7wx)
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
